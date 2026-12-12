@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 1: Cấu trúc của chất. Sự chuyển thể — Ôn tập Vật Lí 12</title>
+<style>
+  :root {
+    --primary: #1d63b8;
+    --primary-dark: #14488a;
+    --primary-light: #e8f1fc;
+    --primary-soft: #f4f8fe;
+    --accent: #0d9488;
+    --accent-light: #ccfbf1;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --success: #15803d;
+    --success-light: #dcfce7;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #cbd5e1;
+    --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: 60px;
+  }
+
+  /* Header */
+  header.hero {
+    background: linear-gradient(135deg, #164e96 0%, #1d63b8 55%, #0e7490 100%);
+    color: #fff;
+    padding: 28px 20px 34px;
+    box-shadow: 0 4px 20px rgba(22, 78, 150, 0.22);
+  }
+
+  .hero-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .badge-top {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin-bottom: 10px;
+  }
+
+  header.hero h1 {
+    font-size: clamp(1.45rem, 3vw, 2.05rem);
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  header.hero p.subtitle {
+    color: #e0f2fe;
+    font-size: 0.98rem;
+    max-width: 820px;
+  }
+
+  /* Sticky Progress & Control Bar */
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    padding: 10px 16px;
+  }
+
+  .sticky-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .progress-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    min-width: 120px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .stats-pills {
+    display: flex;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+
+  .pill.pending {
+    background: #f1f5f9;
+    color: var(--text-muted);
+  }
+
+  .action-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 9px;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-accent:hover { background: #0f766e; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: #fff;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+  }
+  .btn-outline:hover { background: var(--primary-light); }
+
+  .btn-warn {
+    background: var(--warn-light);
+    color: #92400e;
+    border: 1px solid #fcd34d;
+  }
+  .btn-warn:hover { background: #fde68a; }
+
+  .btn-sm {
+    padding: 5px 11px;
+    font-size: 0.82rem;
+    border-radius: 7px;
+  }
+
+  /* Main Layout */
+  .container {
+    max-width: 1180px;
+    margin: 22px auto 0;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 22px;
+    align-items: start;
+  }
+
+  @media (max-width: 960px) {
+    .container {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Cards & Sections */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--shadow);
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+
+  .section-title {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-badge {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  /* Theory Summary Box */
+  .theory-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .theory-box {
+    background: var(--primary-soft);
+    border: 1px solid #dbeafe;
+    border-radius: 11px;
+    padding: 14px 16px;
+  }
+
+  .theory-box h3 {
+    font-size: 1rem;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .theory-box ul {
+    padding-left: 18px;
+    font-size: 0.92rem;
+  }
+
+  .theory-box li {
+    margin-bottom: 5px;
+  }
+
+  /* Question Cards */
+  .q-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1.5px solid #e2e8f0;
+    box-shadow: var(--shadow);
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    transition: border-color 0.25s ease;
+    scroll-margin-top: 84px;
+  }
+
+  .q-card.status-correct {
+    border-color: #4ade80;
+    background: linear-gradient(to bottom, #ffffff, #f0fdf4);
+  }
+
+  .q-card.status-wrong {
+    border-color: #f87171;
+    background: linear-gradient(to bottom, #ffffff, #fef2f2);
+  }
+
+  .q-card.status-partial {
+    border-color: #fbbf24;
+    background: linear-gradient(to bottom, #ffffff, #fffbeb);
+  }
+
+  .q-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .q-num {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    margin-right: 8px;
+    white-space: nowrap;
+  }
+
+  .q-text {
+    font-size: 1.03rem;
+    font-weight: 600;
+    color: #0f172a;
+    flex: 1;
+  }
+
+  .teacher-note {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    color: #92400e;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    margin-bottom: 12px;
+  }
+
+  /* Figure Container */
+  .figure-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 12px 0 16px;
+    text-align: center;
+  }
+
+  .figure-box svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .figure-caption {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Sim Controls */
+  .sim-panel {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: #eff6ff;
+    border-radius: 9px;
+    border: 1px solid #bfdbfe;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 0.88rem;
+  }
+
+  .sim-panel label {
+    font-weight: 600;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Multiple Choice Options (Part 1) */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .opt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    user-select: none;
+  }
+
+  .opt-item:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    box-shadow: 0 0 0 2px rgba(29, 99, 184, 0.15);
+  }
+
+  .opt-item.correct-ans {
+    border-color: var(--success) !important;
+    background: var(--success-light) !important;
+    color: #14532d;
+  }
+
+  .opt-item.wrong-ans {
+    border-color: var(--danger) !important;
+    background: var(--danger-light) !important;
+    color: #7f1d1d;
+  }
+
+  .opt-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 800;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .opt-item.selected .opt-letter {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .opt-item.correct-ans .opt-letter {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .opt-item.wrong-ans .opt-letter {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  .opt-text {
+    font-size: 0.96rem;
+    padding-top: 2px;
+  }
+
+  /* True/False Table (Part 2) */
+  .tf-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+  }
+
+  .tf-table th {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #cbd5e1;
+  }
+
+  .tf-table th.center, .tf-table td.center {
+    text-align: center;
+    width: 82px;
+  }
+
+  .tf-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.95rem;
+    vertical-align: middle;
+  }
+
+  .tf-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .tf-table tr.row-correct {
+    background: var(--success-light);
+  }
+
+  .tf-table tr.row-wrong {
+    background: var(--danger-light);
+  }
+
+  .tf-btn {
+    padding: 5px 12px;
+    border-radius: 7px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tf-btn:hover {
+    border-color: var(--primary);
+  }
+
+  .tf-btn.active-true {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .tf-btn.active-false {
+    background: #475569;
+    color: #fff;
+    border-color: #475569;
+  }
+
+  /* Question Footer & Explanation */
+  .q-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed #e2e8f0;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .q-feedback {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .exp-box {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    font-size: 0.94rem;
+    color: #334155;
+  }
+
+  .exp-box.show {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Sidebar Navigator */
+  aside.sidebar {
+    position: sticky;
+    top: 74px;
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--shadow);
+    padding: 16px;
+    max-height: calc(100vh - 94px);
+    overflow-y: auto;
+  }
+
+  .sidebar h3 {
+    font-size: 0.98rem;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .nav-group-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 10px 0 6px;
+    text-transform: uppercase;
+  }
+
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+  }
+
+  .nav-btn {
+    aspect-ratio: 1;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .nav-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .nav-btn.answered {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+
+  .nav-btn.nav-correct {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+
+  .nav-btn.nav-wrong {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+  }
+
+  .nav-btn.nav-partial {
+    background: var(--warn);
+    border-color: var(--warn);
+    color: #fff;
+  }
+
+  .legend {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  /* Summary Modal / Banner */
+  .summary-panel {
+    display: none;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border: 2px solid #38bdf8;
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .summary-panel.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .score-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .score-box {
+    background: #fff;
+    padding: 14px;
+    border-radius: 11px;
+    text-align: center;
+    border: 1px solid #bae6fd;
+  }
+
+  .score-box .val {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+
+  .score-box .lbl {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* Zoom Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.78);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-content {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 900px;
+    width: 100%;
+    max-height: 92vh;
+    overflow: auto;
+    padding: 20px;
+    position: relative;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  }
+
+  .modal-close {
+    position: sticky;
+    top: 0;
+    float: right;
+    background: var(--danger);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .modal-body svg {
+    width: 100%;
+    height: auto;
+    max-height: 75vh;
+  }
+
+  /* Hidden SVG Templates */
+  .svg-templates {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge-top">ĐỀ CƯƠNG ÔN TẬP HK1 2026–2027 • VẬT LÍ NHIỆT</div>
+    <h1>BÀI 1: CẤU TRÚC CỦA CHẤT. SỰ CHUYỂN THỂ</h1>
+    <p class="subtitle">Hệ thống ôn tập tương tác gồm <b>46 câu trắc nghiệm một phương án lựa chọn</b> và <b>9 câu trắc nghiệm đúng/sai (36 ý)</b> kèm đồ thị trực quan, mô phỏng chuyển động Brown và lời giải chi tiết từng câu.</p>
+  </div>
+</header>
+
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <div class="progress-group">
+      <div class="progress-track" title="Tiến độ hoàn thành">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="stats-pills">
+        <span class="pill" id="statDone">Đã làm: 0/55</span>
+        <span class="pill pending" id="statLeft">Chưa làm: 55</span>
+      </div>
+    </div>
+    <div class="action-group">
+      <button class="btn btn-accent" onclick="submitAll()">✔ Nộp bài &amp; Chấm điểm</button>
+      <button class="btn btn-warn" id="btnRetryWrong" onclick="retryWrong()" style="display:none;">↻ Làm lại câu sai</button>
+      <button class="btn btn-outline" onclick="resetAll()">↺ Làm lại toàn bộ</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <main>
+    <!-- Summary Result Panel -->
+    <section class="summary-panel" id="summaryPanel">
+      <div class="section-header" style="border-bottom-color:#7dd3fc;">
+        <div class="section-title">📊 BẢNG TỔNG KẾT KẾT QUẢ ÔN TẬP</div>
+        <button class="btn btn-sm btn-outline" onclick="document.getElementById('summaryPanel').classList.remove('show')">Ẩn bảng</button>
+      </div>
+      <div class="score-cards">
+        <div class="score-box">
+          <div class="val" id="sumTotalScore">0.00 / 10</div>
+          <div class="lbl">Điểm quy đổi thang 10</div>
+        </div>
+        <div class="score-box">
+          <div class="val" id="sumP1Score">0 / 46</div>
+          <div class="lbl">Phần 1 (Trắc nghiệm 1 lựa chọn)</div>
+        </div>
+        <div class="score-box">
+          <div class="val" id="sumP2Score">0.00 / 9.0 đ</div>
+          <div class="lbl">Phần 2 (Đúng/Sai theo chuẩn BGD)</div>
+        </div>
+        <div class="score-box">
+          <div class="val" id="sumAccuracy">0%</div>
+          <div class="lbl">Tỉ lệ chính xác tổng thể</div>
+        </div>
+      </div>
+      <p id="sumComment" style="font-weight:600; color:#0c4a6e; font-size:0.95rem;"></p>
+    </section>
+
+    <!-- Theory Overview Card -->
+    <section class="card">
+      <div class="section-header">
+        <div class="section-title">📘 Tóm tắt lý thuyết trọng tâm</div>
+        <button class="btn btn-sm btn-outline" id="toggleTheoryBtn" onclick="toggleTheory()">Thu gọn</button>
+      </div>
+      <div id="theoryBody">
+        <div class="theory-content">
+          <div class="theory-box">
+            <h3>1. Mô hình động học phân tử</h3>
+            <ul>
+              <li>Các chất được cấu tạo từ các hạt riêng biệt gọi là <b>phân tử</b> (nguyên tử).</li>
+              <li>Các phân tử chuyển động <b>không ngừng</b>. Nhiệt độ của vật càng cao thì các phân tử chuyển động càng nhanh.</li>
+              <li>Giữa các phân tử có <b>lực hút và lực đẩy</b> gọi chung là lực liên kết phân tử.</li>
+            </ul>
+          </div>
+          <div class="theory-box">
+            <h3>2. Cấu trúc các thể Rắn – Lỏng – Khí</h3>
+            <ul>
+              <li><b>Thể rắn:</b> Lực tương tác rất mạnh, khoảng cách nhỏ nhất (d<sub>r</sub>); dao động quanh vị trí cân bằng <i>cố định</i> → hình dạng và thể tích xác định.</li>
+              <li><b>Thể lỏng:</b> Lực tương tác trung bình (d<sub>l</sub>); dao động quanh vị trí cân bằng <i>không cố định</i> → thể tích xác định, hình dạng theo bình chứa.</li>
+              <li><b>Thể khí:</b> Lực tương tác rất yếu, khoảng cách lớn nhất (d<sub>k</sub>); chuyển động hỗn loạn → không có hình dạng và thể tích riêng.</li>
+            </ul>
+          </div>
+          <div class="theory-box">
+            <h3>3. Các quá trình chuyển thể</h3>
+            <ul>
+              <li><b>Thu nhiệt:</b> Nóng chảy (Rắn → Lỏng), Hóa hơi gồm Bay hơi &amp; Sôi (Lỏng → Khí), Thăng hoa (Rắn → Khí).</li>
+              <li><b>Tỏa nhiệt:</b> Đông đặc (Lỏng → Rắn), Ngưng tụ (Khí → Lỏng), Ngưng kết (Khí → Rắn).</li>
+              <li>Trong suốt thời gian <b>nóng chảy</b> (chất rắn kết tinh) hoặc <b>sôi</b>, nhiệt độ của chất <b>không đổi</b>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="figure-box" style="margin-top:16px; margin-bottom:0;">
+          <svg viewBox="0 0 760 215" aria-label="Sơ đồ cấu trúc ba thể và các quá trình chuyển thể">
+            <defs>
+              <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+              </marker>
+              <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d63b8"/>
+              </marker>
+            </defs>
+            <!-- Solid box -->
+            <rect x="28" y="45" width="160" height="115" rx="12" fill="#eff6ff" stroke="#1d63b8" stroke-width="2"/>
+            <text x="108" y="67" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">THỂ RẮN</text>
+            <g fill="#2563eb">
+              <circle cx="68" cy="92" r="8"/><circle cx="94" cy="92" r="8"/><circle cx="120" cy="92" r="8"/><circle cx="146" cy="92" r="8"/>
+              <circle cx="68" cy="116" r="8"/><circle cx="94" cy="116" r="8"/><circle cx="120" cy="116" r="8"/><circle cx="146" cy="116" r="8"/>
+              <circle cx="68" cy="140" r="8"/><circle cx="94" cy="140" r="8"/><circle cx="120" cy="140" r="8"/><circle cx="146" cy="140" r="8"/>
+            </g>
+
+            <!-- Liquid box -->
+            <rect x="300" y="45" width="160" height="115" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+            <text x="380" y="67" text-anchor="middle" font-size="14" font-weight="bold" fill="#115e59">THỂ LỎNG</text>
+            <g fill="#0d9488">
+              <circle cx="335" cy="95" r="8"/><circle cx="368" cy="90" r="8"/><circle cx="402" cy="97" r="8"/><circle cx="430" cy="91" r="8"/>
+              <circle cx="345" cy="119" r="8"/><circle cx="380" cy="115" r="8"/><circle cx="416" cy="121" r="8"/>
+              <circle cx="332" cy="142" r="8"/><circle cx="366" cy="139" r="8"/><circle cx="398" cy="143" r="8"/><circle cx="428" cy="138" r="8"/>
+            </g>
+
+            <!-- Gas box -->
+            <rect x="572" y="45" width="160" height="115" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="652" y="67" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">THỂ KHÍ</text>
+            <g fill="#d97706">
+              <circle cx="602" cy="88" r="7"/><circle cx="695" cy="92" r="7"/>
+              <circle cx="648" cy="112" r="7"/><circle cx="595" cy="138" r="7"/>
+              <circle cx="705" cy="142" r="7"/><circle cx="655" cy="145" r="7"/>
+            </g>
+
+            <!-- Arrows Solid <-> Liquid -->
+            <line x1="194" y1="88" x2="292" y2="88" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrRed)"/>
+            <text x="243" y="81" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#dc2626">Nóng chảy (+Q)</text>
+            <line x1="292" y1="122" x2="194" y2="122" stroke="#1d63b8" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+            <text x="243" y="138" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d63b8">Đông đặc (−Q)</text>
+
+            <!-- Arrows Liquid <-> Gas -->
+            <line x1="466" y1="88" x2="564" y2="88" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrRed)"/>
+            <text x="515" y="81" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#dc2626">Hóa hơi (+Q)</text>
+            <line x1="564" y1="122" x2="466" y2="122" stroke="#1d63b8" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+            <text x="515" y="138" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d63b8">Ngưng tụ (−Q)</text>
+
+            <!-- Sublimation Top Arc -->
+            <path d="M 108 42 Q 380 -12 652 42" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrRed)"/>
+            <text x="380" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">Thăng hoa (Thu nhiệt +Q)</text>
+
+            <!-- Deposition Bottom Arc -->
+            <path d="M 652 164 Q 380 218 108 164" fill="none" stroke="#1d63b8" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrBlue)"/>
+            <text x="380" y="204" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d63b8">Ngưng kết / Thăng hoa ngược (Tỏa nhiệt −Q)</text>
+          </svg>
+          <div class="figure-caption">
+            <span>Hình tổng hợp: Cấu trúc phân tử và các quá trình chuyển thể (Màu đỏ: Thu nhiệt; Màu xanh: Tỏa nhiệt).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 1 -->
+    <div class="section-header" style="margin-top:26px;">
+      <div class="section-title">
+        <span>Phần 1. Câu trắc nghiệm một phương án lựa chọn</span>
+        <span class="section-badge">46 câu</span>
+      </div>
+    </div>
+    <div id="part1Container"></div>
+
+    <!-- Part 2 -->
+    <div class="section-header" style="margin-top:32px;">
+      <div class="section-title">
+        <span>Phần 2. Câu trắc nghiệm đúng sai</span>
+        <span class="section-badge">9 câu (36 ý)</span>
+      </div>
+    </div>
+    <div id="part2Container"></div>
+  </main>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <h3>🧭 Bảng điều hướng câu hỏi</h3>
+    <div class="nav-group-label">Phần 1: Trắc nghiệm (1 – 46)</div>
+    <div class="nav-grid" id="navP1"></div>
+
+    <div class="nav-group-label" style="margin-top:14px;">Phần 2: Đúng / Sai (1 – 9)</div>
+    <div class="nav-grid" id="navP2"></div>
+
+    <div class="legend">
+      <span><i class="dot" style="background:#fff; border:1px solid #cbd5e1;"></i> Chưa làm</span>
+      <span><i class="dot" style="background:#e8f1fc; border:1px solid #1d63b8;"></i> Đã chọn</span>
+      <span><i class="dot" style="background:#15803d;"></i> Đúng</span>
+      <span><i class="dot" style="background:#dc2626;"></i> Sai</span>
+    </div>
+  </aside>
+</div>
+
+<!-- Zoom Modal -->
+<div class="modal-backdrop" id="zoomModal" onclick="closeModal(event)">
+  <div class="modal-content">
+    <button class="modal-close" onclick="forceCloseModal()">✕ Đóng</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- SVG Templates for Figures -->
+<div class="svg-templates">
+  <!-- Figure for Part 2 Question 5: Water Heating & Cooling Graph -->
+  <div id="tpl_fig_p2_q5">
+    <svg viewBox="0 0 540 310" aria-label="Đồ thị nhiệt độ theo thời gian của nước khi đun nóng và để nguội">
+      <!-- Grid lines: X from 70 to 470 (10 grid cols, each col = 2 min = 40px, total 20 min) -->
+      <!-- Y from 250 (0°C) to 50 (100°C) (5 grid rows, each row = 20°C = 40px) -->
+      <g stroke="#cbd5e1" stroke-width="1">
+        <!-- Vertical grid lines (every 2 mins) -->
+        <line x1="110" y1="50" x2="110" y2="250"/>
+        <line x1="150" y1="50" x2="150" y2="250"/>
+        <line x1="190" y1="50" x2="190" y2="250"/>
+        <line x1="230" y1="50" x2="230" y2="250"/>
+        <line x1="270" y1="50" x2="270" y2="250"/>
+        <line x1="310" y1="50" x2="310" y2="250"/>
+        <line x1="350" y1="50" x2="350" y2="250"/>
+        <line x1="390" y1="50" x2="390" y2="250"/>
+        <line x1="430" y1="50" x2="430" y2="250"/>
+        <line x1="470" y1="50" x2="470" y2="250"/>
+        <!-- Horizontal grid lines (every 20°C) -->
+        <line x1="70" y1="210" x2="470" y2="210"/>
+        <line x1="70" y1="170" x2="470" y2="170"/>
+        <line x1="70" y1="130" x2="470" y2="130"/>
+        <line x1="70" y1="90" x2="470" y2="90"/>
+        <line x1="70" y1="50" x2="470" y2="50"/>
+      </g>
+
+      <!-- Axes -->
+      <defs>
+        <marker id="axisArrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+        </marker>
+      </defs>
+      <line x1="70" y1="250" x2="70" y2="22" stroke="#1e293b" stroke-width="2" marker-end="url(#axisArrow1)"/>
+      <line x1="70" y1="250" x2="515" y2="250" stroke="#1e293b" stroke-width="2" marker-end="url(#axisArrow1)"/>
+
+      <!-- Axis Labels -->
+      <text x="80" y="28" font-size="14" font-weight="bold" fill="#0f172a">Nhiệt độ (°C)</text>
+      <text x="415" y="288" font-size="14" font-weight="bold" fill="#0f172a">Thời gian (phút)</text>
+
+      <!-- Y Ticks -->
+      <g font-size="13" fill="#1e293b" text-anchor="end">
+        <text x="62" y="255">0</text>
+        <text x="62" y="215">20</text>
+        <text x="62" y="175">40</text>
+        <text x="62" y="135">60</text>
+        <text x="62" y="95">80</text>
+        <text x="62" y="55">100</text>
+      </g>
+
+      <!-- X Ticks -->
+      <g font-size="13" fill="#1e293b" text-anchor="middle">
+        <text x="270" y="270">10</text>
+        <text x="470" y="270">20</text>
+      </g>
+
+      <!-- Graph Line: A(70,250) -> B(270,50) -> C(350,50) -> D(470,200) -->
+      <polyline points="70,250 270,50 350,50 470,200" fill="none" stroke="#1d63b8" stroke-width="3.2" stroke-linejoin="round"/>
+
+      <!-- Points A, B, C, D -->
+      <circle cx="70" cy="250" r="4" fill="#dc2626"/>
+      <text x="53" y="266" font-size="14" font-weight="bold" fill="#0f172a">A</text>
+
+      <circle cx="270" cy="50" r="4" fill="#dc2626"/>
+      <text x="266" y="40" font-size="14" font-weight="bold" fill="#0f172a">B</text>
+
+      <circle cx="350" cy="50" r="4" fill="#dc2626"/>
+      <text x="348" y="40" font-size="14" font-weight="bold" fill="#0f172a">C</text>
+
+      <circle cx="470" cy="200" r="4" fill="#dc2626"/>
+      <text x="478" y="205" font-size="14" font-weight="bold" fill="#0f172a">D</text>
+    </svg>
+  </div>
+
+  <!-- Figure for Part 2 Question 6: Substance X Cooling Graph -->
+  <div id="tpl_fig_p2_q6">
+    <svg viewBox="0 0 600 320" aria-label="Đồ thị biểu diễn sự thay đổi nhiệt độ theo thời gian của chất X">
+      <!-- X: 0 to 16 min -> 16 cols, each col = 28px, X0 = 65, X16 = 65 + 16*28 = 513 -->
+      <!-- Y: 0 to 160°C -> 8 rows, each row = 20°C = 28px, Y0 = 264, Y160 = 264 - 8*28 = 40 -->
+      <g stroke="#cbd5e1" stroke-width="1">
+        <!-- Vertical grid lines (1 to 16) -->
+        <line x1="93" y1="40" x2="93" y2="264"/>
+        <line x1="121" y1="40" x2="121" y2="264"/>
+        <line x1="149" y1="40" x2="149" y2="264"/>
+        <line x1="177" y1="40" x2="177" y2="264"/>
+        <line x1="205" y1="40" x2="205" y2="264"/>
+        <line x1="233" y1="40" x2="233" y2="264"/>
+        <line x1="261" y1="40" x2="261" y2="264"/>
+        <line x1="289" y1="40" x2="289" y2="264"/>
+        <line x1="317" y1="40" x2="317" y2="264"/>
+        <line x1="345" y1="40" x2="345" y2="264"/>
+        <line x1="373" y1="40" x2="373" y2="264"/>
+        <line x1="401" y1="40" x2="401" y2="264"/>
+        <line x1="429" y1="40" x2="429" y2="264"/>
+        <line x1="457" y1="40" x2="457" y2="264"/>
+        <line x1="485" y1="40" x2="485" y2="264"/>
+        <line x1="513" y1="40" x2="513" y2="264"/>
+        <!-- Horizontal grid lines (20 to 160) -->
+        <line x1="65" y1="236" x2="513" y2="236"/>
+        <line x1="65" y1="208" x2="513" y2="208"/>
+        <line x1="65" y1="180" x2="513" y2="180"/>
+        <line x1="65" y1="152" x2="513" y2="152"/>
+        <line x1="65" y1="124" x2="513" y2="124"/>
+        <line x1="65" y1="96" x2="513" y2="96"/>
+        <line x1="65" y1="68" x2="513" y2="68"/>
+        <line x1="65" y1="40" x2="513" y2="40"/>
+      </g>
+
+      <defs>
+        <marker id="axisArrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+        </marker>
+      </defs>
+      <line x1="65" y1="264" x2="65" y2="16" stroke="#1e293b" stroke-width="2" marker-end="url(#axisArrow2)"/>
+      <line x1="65" y1="264" x2="548" y2="264" stroke="#1e293b" stroke-width="2" marker-end="url(#axisArrow2)"/>
+
+      <text x="18" y="24" font-size="14" font-weight="bold" fill="#0f172a">t (°C)</text>
+      <text x="536" y="286" font-size="14" font-weight="bold" fill="#0f172a">t (phút)</text>
+
+      <!-- Y Ticks -->
+      <g font-size="12.5" fill="#1e293b" text-anchor="end">
+        <text x="57" y="268">0</text>
+        <text x="57" y="240">20</text>
+        <text x="57" y="212">40</text>
+        <text x="57" y="184">60</text>
+        <text x="57" y="156">80</text>
+        <text x="57" y="128">100</text>
+        <text x="57" y="100">120</text>
+        <text x="57" y="72">140</text>
+        <text x="57" y="44">160</text>
+      </g>
+
+      <!-- X Ticks -->
+      <g font-size="12" fill="#1e293b" text-anchor="middle">
+        <text x="93" y="282">1</text>
+        <text x="121" y="282">2</text>
+        <text x="149" y="282">3</text>
+        <text x="177" y="282">4</text>
+        <text x="205" y="282">5</text>
+        <text x="233" y="282">6</text>
+        <text x="261" y="282">7</text>
+        <text x="289" y="282">8</text>
+        <text x="317" y="282">9</text>
+        <text x="345" y="282">10</text>
+        <text x="373" y="282">11</text>
+        <text x="401" y="282">12</text>
+        <text x="429" y="282">13</text>
+        <text x="457" y="282">14</text>
+        <text x="485" y="282">15</text>
+        <text x="513" y="282">16</text>
+      </g>
+
+      <!-- Cooling curve:
+        (0,160) -> (65, 40)
+        (3,120) -> (149, 96)
+        (7,120) -> (261, 96)
+        (9,40)  -> (317, 208)
+        (11,40) -> (373, 208)
+        (16,0)  -> (513, 264)
+      -->
+      <polyline points="65,40 149,96 261,96 317,208 373,208 513,264" fill="none" stroke="#0d9488" stroke-width="3.2" stroke-linejoin="round"/>
+
+      <!-- State labels on graph as in original -->
+      <text x="115" y="65" font-size="14" font-weight="bold" fill="#0f172a">Khí</text>
+      <text x="296" y="152" font-size="14" font-weight="bold" fill="#0f172a">Lỏng</text>
+      <text x="435" y="226" font-size="14" font-weight="bold" fill="#0f172a">Rắn</text>
+
+      <!-- Key vertices -->
+      <circle cx="65" cy="40" r="3.5" fill="#dc2626"/>
+      <circle cx="149" cy="96" r="3.5" fill="#dc2626"/>
+      <circle cx="261" cy="96" r="3.5" fill="#dc2626"/>
+      <circle cx="317" cy="208" r="3.5" fill="#dc2626"/>
+      <circle cx="373" cy="208" r="3.5" fill="#dc2626"/>
+      <circle cx="513" cy="264" r="3.5" fill="#dc2626"/>
+    </svg>
+  </div>
+
+  <!-- Figure for Part 2 Question 8: Brownian Motion Trajectory & Interactive Simulation -->
+  <div id="tpl_fig_p2_q8">
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:14px; align-items:center;">
+      <div>
+        <svg viewBox="0 0 340 250" aria-label="Quỹ đạo gấp khúc hỗn loạn của hạt phấn hoa trong chuyển động Brown">
+          <rect x="6" y="6" width="328" height="238" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="170" y="26" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#334155">Quỹ đạo quan sát của hạt phấn hoa</text>
+          <!-- Jagged polygonal Brownian path matching original figure -->
+          <polyline points="55,190 42,165 65,152 38,132 72,118 90,145 112,126 105,158 135,148 148,112 128,88 158,72 142,48 178,42 195,68 218,52 212,85 182,96 198,122 172,135 186,162 215,150 232,175 208,195 245,188 262,166 285,182 272,208 298,215 312,192"
+                    fill="none" stroke="#1e293b" stroke-width="1.7" stroke-linejoin="round"/>
+          <circle cx="55" cy="190" r="4" fill="#1d63b8"/>
+          <circle cx="312" cy="192" r="4.5" fill="#dc2626"/>
+        </svg>
+        <div style="font-size:0.8rem; color:#64748b; margin-top:4px;">Hình minh họa quỹ đạo gấp khúc ngẫu nhiên</div>
+      </div>
+
+      <div>
+        <canvas id="brownCanvas" width="340" height="250" style="width:100%; max-width:340px; height:auto; background:#f0f9ff; border:1.5px solid #93c5fd; border-radius:10px; display:block; margin:0 auto;"></canvas>
+        <div style="font-size:0.8rem; color:#1d63b8; font-weight:600; margin-top:4px;">Mô phỏng tương tác: Hạt phấn hoa &amp; các phân tử nước</div>
+      </div>
+    </div>
+
+    <div class="sim-panel">
+      <label>Nhiệt độ nước:
+        <input type="range" id="brownTemp" min="1" max="5" value="2" oninput="updateBrownParams()">
+        <span id="brownTempLabel">Ấm</span>
+      </label>
+      <label>Kích thước hạt:
+        <select id="brownSize" onchange="updateBrownParams()" style="padding:3px 6px; border-radius:6px; border:1px solid #94a3b8;">
+          <option value="16">Lớn</option>
+          <option value="11" selected>Trung bình</option>
+          <option value="7">Nhỏ</option>
+        </select>
+      </label>
+      <button class="btn btn-sm btn-primary" id="brownToggleBtn" onclick="toggleBrownSim()">⏸ Tạm dừng</button>
+      <button class="btn btn-sm btn-outline" onclick="resetBrownSim()">↺ Tạo lại mô phỏng</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const P1_DATA = [{"id": 1, "q": "Chọn câu <b>sai</b> khi nói về mô hình động học phân tử", "opts": ["Các chất được cấu tạo từ các hạt riêng biệt gọi là các phân tử.", "Các phân tử chuyển động không ngừng.", "Giữa các phân tử có lực liên kết.", "Nhiệt độ càng cao thì các phân tử chuyển động càng chậm."], "ans": 3, "exp": "Theo mô hình động học phân tử, nhiệt độ của vật càng cao thì tốc độ chuyển động nhiệt của các phân tử cấu tạo nên vật càng lớn, nghĩa là các phân tử chuyển động càng nhanh chứ không phải càng chậm.<br>Do đó, phát biểu ở đáp án D là sai.<br>Các phát biểu ở đáp án A, B, C đều là các nội dung cơ bản, chính xác của thuyết động học phân tử.<br><b>Chọn D.</b>"}, {"id": 2, "q": "Các phân tử khí chuyển động hỗn loạn không ngừng vì", "opts": ["phân tử khí không có khối lượng.", "khoảng cách giữa các phân tử khí quá gần nhau.", "lực tương tác giữa các phân tử quá nhỏ.", "các phân tử khí luôn đẩy nhau."], "ans": 2, "exp": "A. Sai. Phân tử khí có khối lượng, dù rất nhỏ.<br>B. Sai. Khoảng cách giữa các phân tử khí lớn hơn nhiều so với kích thước của chúng.<br>C. Đúng. Các phân tử khí luôn ở trong trạng thái chuyển động không ngừng và hỗn loạn vì chúng có động năng riêng và lực tương tác giữa các phân tử quá yếu.<br>D. Sai. Các phân tử khí tương tác với nhau thông qua cả lực hút và lực đẩy, nhưng lực tương tác tổng thể là rất yếu.<br><b>Chọn C.</b>"}, {"id": 3, "q": "Phát biểu nào sau đây là <b>sai</b> khi nói về chất khí?", "opts": ["Các phân tử khí ở gần nhau hơn so với các phân tử chất lỏng.", "Lực tương tác giữa các nguyên tử, phân tử là rất yếu.", "Chất khí không có hình dạng riêng và thể tích riêng.", "Chất khí luôn luôn chiếm toàn bộ thể tích bình chứa và có thể nén được dễ dàng."], "ans": 0, "exp": "A. Sai. Khoảng cách giữa các phân tử khí lớn hơn nhiều so với chất lỏng.<br>B. Đúng. Lực tương tác giữa các phân tử khí rất yếu, cho phép chúng chuyển động tự do.<br>C. Đúng. Chất khí sẽ lan tỏa và chiếm toàn bộ thể tích của vật chứa nó.<br>D. Đúng. Do khoảng cách giữa các phân tử lớn, chất khí có thể bị nén lại dễ dàng.<br><b>Chọn A.</b>"}, {"id": 4, "q": "Tính chất nào sau đây <b>không phải</b> là tính chất của chất ở thể khí?", "opts": ["Có hình dạng và thể tích riêng.", "Có các phân tử chuyển động hoàn toàn hỗn độn.", "Có thể nén được dễ dàng.", "Có lực tương tác phân tử nhỏ hơn lực tương tác phân tử ở thể rắn và thể lỏng."], "ans": 0, "exp": "Chất ở thể khí không có hình dạng và thể tích riêng (chúng chiếm toàn bộ thể tích và mang hình dạng của bình chứa). Tính chất “có hình dạng và thể tích xác định” là đặc trưng của chất ở thể rắn. Các phát biểu ở B, C, D đều là tính chất đúng của chất khí theo mô hình động học phân tử.<br><b>Chọn A.</b>"}, {"id": 5, "q": "Hãy tìm ý <b>không đúng</b> với mô hình động học phân tử trong các ý sau?", "opts": ["Các chất được cấu tạo từ các hạt riêng biệt là phân tử.", "Các phân tử chuyển động không ngừng.", "Tốc độ chuyển động của các phân tử cấu tạo nên vật càng lớn thì thể tích của vật càng lớn.", "Giữa các phân tử có lực tương tác gọi là lực liên kết phân tử."], "ans": 2, "exp": "Theo mô hình động học phân tử, nhiệt độ của vật càng cao thì tốc độ chuyển động nhiệt của các phân tử cấu tạo nên vật càng lớn, chứ không phải thể tích của vật càng lớn (ví dụ: một lượng khí được giữ trong bình kín cứng thì thể tích không đổi cho dù nhiệt độ tăng và các phân tử chuyển động nhanh hơn). Do đó, phát biểu ở đáp án C là không đúng.<br>Các phát biểu ở đáp án A, B, D đều là các nội dung cơ bản, chính xác của mô hình động học phân tử.<br><b>Chọn C.</b>"}, {"id": 6, "q": "Quá trình chuyển từ thể rắn sang thể lỏng gọi là", "opts": ["đông đặc.", "ngưng kết.", "nóng chảy.", "hóa hơi."], "ans": 2, "exp": "Quá trình chuyển từ thể rắn sang thể lỏng gọi là sự nóng chảy.<br>• Đông đặc là quá trình chuyển từ thể lỏng sang thể rắn.<br>• Ngưng kết (hay ngưng tụ) là quá trình chuyển từ thể khí sang thể lỏng (hoặc rắn).<br>• Hóa hơi là quá trình chuyển từ thể lỏng sang thể khí.<br><b>Chọn C.</b>"}, {"id": 7, "q": "Trường hợp nào sau đây <b>không</b> xảy ra sự nóng chảy?", "opts": ["Bỏ cục nước đá vào một cốc nước.", "Đốt một ngọn nến.", "Đốt một ngọn đèn dầu.", "Đúc một cái chuông đồng."], "ans": 2, "exp": "A. Sai: Nước đá (thể rắn) sẽ nóng chảy thành nước (thể lỏng).<br>B. Sai: Sáp nến (thể rắn) nóng chảy thành dạng lỏng khi gặp nhiệt độ cao.<br>C. Đúng: Dầu trong đèn chuyển từ thể lỏng sang thể khí (bay hơi) chứ không nóng chảy.<br>D. Sai: Đồng (thể rắn) được nung nóng chảy để đổ vào khuôn, sau đó đông đặc lại thành hình chuông.<br><b>Chọn C.</b>"}, {"id": 8, "q": "Trong các trường hợp dưới đây, trường hợp nào liên quan đến sự bay hơi?", "opts": ["Kính cửa sổ bị mờ đi trong những ngày đông giá lạnh.", "Cốc nước bị cạn dần khi để ngoài trời nắng.", "Miếng bơ để bên ngoài tủ lạnh sau một thời gian bị chảy lỏng.", "Đưa nước vào trong tủ lạnh để làm đá."], "ans": 1, "exp": "A. Sai: Đây là hiện tượng ngưng tụ, hơi nước trong không khí gặp lạnh ngưng tụ thành những giọt nước nhỏ trên bề mặt kính.<br>B. Đúng: Nước trong cốc bay hơi vào không khí dưới tác động của nhiệt độ, khiến lượng nước giảm dần.<br>C. Sai: Đây là hiện tượng nóng chảy, bơ chuyển từ thể rắn sang thể lỏng do nhiệt độ môi trường tăng lên.<br>D. Sai: Đây là hiện tượng đông đặc, nước chuyển từ thể lỏng sang thể rắn do nhiệt độ giảm xuống.<br><b>Chọn B.</b>"}, {"id": 9, "q": "Chọn phát biểu <b>không đúng</b> về nhiệt độ sôi?", "opts": ["Các chất khác nhau sôi ở nhiệt độ khác nhau.", "Ở một áp suất xác định, mỗi chất lỏng sôi ở một nhiệt độ nhất định.", "Trong suốt thời gian sôi, nhiệt độ của chất lỏng không thay đổi.", "Nhiệt độ sôi của nước là lớn nhất trong các chất lỏng."], "ans": 3, "exp": "A. Đúng. Mỗi chất có cấu trúc phân tử và lực liên kết giữa các phân tử khác nhau, dẫn đến nhiệt độ sôi khác nhau.<br>B. Đúng. Nhiệt độ sôi của một chất lỏng phụ thuộc vào áp suất môi trường.<br>C. Đúng. Nhiệt lượng cung cấp trong quá trình sôi được dùng để chuyển đổi trạng thái chứ không làm tăng nhiệt độ của chất lỏng.<br>D. Sai. Có nhiều chất lỏng có nhiệt độ sôi cao hơn nước, ví dụ như thủy ngân (357 °C).<br><b>Chọn D.</b>"}, {"id": 10, "q": "Trường hợp nào sau đây liên quan tới sự nóng chảy?", "opts": ["Sương đọng trên lá cây.", "Khăn ướt sẽ khô khi được phơi ra nắng.", "Đun nước đổ đầy ấm, nước có thể tràn ra ngoài.", "Cục nước đá bỏ từ tủ đá ra ngoài, sau một thời gian, tan thành nước."], "ans": 3, "exp": "A. Sai: Đây là hiện tượng ngưng tụ, hơi nước trong không khí gặp lạnh ngưng tụ thành những giọt nước nhỏ trên lá cây.<br>B. Sai: Đây là hiện tượng bay hơi, nước trong khăn chuyển từ thể lỏng sang thể khí dưới tác động của nhiệt độ.<br>C. Sai: Đây là hiện tượng sự nở vì nhiệt của chất lỏng, nước tăng thể tích khi nhiệt độ tăng.<br>D. Đúng: Đây là hiện tượng nóng chảy, nước đá (thể rắn) chuyển sang nước (thể lỏng) khi nhận nhiệt từ môi trường.<br><b>Chọn D.</b>"}, {"id": 11, "q": "Trong các đặc điểm sau đây, đặc điểm nào <b>không phải</b> là sự bay hơi?", "opts": ["Xảy ra ở bất kì nhiệt độ nào của chất lỏng.", "Xảy ra trên mặt thoáng của chất lỏng.", "Không nhìn thấy được.", "Xảy ra ở nhiệt độ xác định của chất lỏng."], "ans": 3, "exp": "A. Đúng. Sự bay hơi có thể xảy ra ở mọi nhiệt độ, tuy nhiên tốc độ bay hơi sẽ tăng lên khi nhiệt độ tăng.<br>B. Đúng. Sự bay hơi chỉ xảy ra ở phần bề mặt tiếp xúc với không khí, không xảy ra bên trong lòng chất lỏng.<br>C. Đúng. Hơi nước tạo thành trong quá trình bay hơi là chất khí không màu, không nhìn thấy bằng mắt thường.<br>D. Sai. Đây là đặc điểm của sự sôi, không phải sự bay hơi. Sự sôi xảy ra khi toàn bộ chất lỏng chuyển sang thể khí ở một nhiệt độ nhất định (nhiệt độ sôi) và áp suất xác định.<br><b>Chọn D.</b>"}, {"id": 12, "q": "Nước đựng trong cốc bay hơi càng nhanh khi", "opts": ["Nước trong cốc càng nhiều.", "Nước trong cốc càng ít.", "Nước trong cốc càng nóng.", "Nước trong cốc càng lạnh."], "ans": 2, "exp": "A. Sai: Điều này không nhất thiết làm nước bay hơi nhanh hơn, vì tốc độ bay hơi phụ thuộc chủ yếu vào nhiệt độ và diện tích bề mặt tiếp xúc.<br>B. Sai: Số lượng nước ít không ảnh hưởng đến tốc độ bay hơi mà chỉ ảnh hưởng đến tổng lượng nước có thể bay hơi.<br>C. Đúng: Bay hơi là quá trình mà các phân tử nước có đủ năng lượng để thoát ra khỏi bề mặt chất lỏng và chuyển thành hơi. Khi nước nóng lên, năng lượng nhiệt cung cấp cho các phân tử tăng, làm cho nhiều phân tử có đủ năng lượng để bay hơi hơn.<br>D. Sai: Nước lạnh có ít năng lượng hơn, nên bay hơi sẽ chậm hơn.<br><b>Chọn C.</b>"}, {"id": 13, "q": "Hiện tượng nào sau đây <b>không phải</b> là sự ngưng tụ?", "opts": ["Sương đọng trên lá cây.", "Sự tạo thành sương mù.", "Sự tạo thành hơi nước.", "Sự tạo thành mây."], "ans": 2, "exp": "A. Sai: Đây là hiện tượng ngưng tụ, hơi nước trong không khí gặp lạnh ngưng tụ thành những giọt nước nhỏ trên lá cây.<br>B. Sai: Đây cũng là hiện tượng ngưng tụ, hơi nước trong không khí gần mặt đất gặp lạnh ngưng tụ thành những giọt nước nhỏ li ti tạo thành sương mù.<br>C. Đúng: Đây là hiện tượng bay hơi, nước chuyển từ thể lỏng sang thể khí.<br>D. Sai: Đây là hiện tượng ngưng tụ, hơi nước bay lên cao gặp lạnh ngưng tụ thành những giọt nước nhỏ hoặc tinh thể băng tạo thành mây.<br><b>Chọn C.</b>"}, {"id": 14, "q": "Chọn câu <b>sai</b>. Sự hóa hơi của chất lỏng", "opts": ["là sự chuyển từ thể lỏng sang thể khí.", "bao gồm sự bay hơi và sự sôi.", "xảy ra với tốc độ như nhau ở mọi nhiệt độ.", "là khác nhau với các chất khác nhau."], "ans": 2, "exp": "Sự hóa hơi bao gồm sự bay hơi và sự sôi. Tốc độ bay hơi của chất lỏng phụ thuộc vào nhiều yếu tố như: nhiệt độ (nhiệt độ càng cao thì bay hơi càng nhanh), diện tích mặt thoáng, gió và bản chất của chất lỏng. Do đó, phát biểu sự hóa hơi \"xảy ra với tốc độ như nhau ở mọi nhiệt độ\" là sai.<br>Các phát biểu A, B, D đều là những tính chất đúng của sự hóa hơi.<br><b>Chọn C.</b>"}, {"id": 15, "q": "Những quá trình chuyển thể nào của đồng được vận dụng trong việc đúc tượng đồng?", "opts": ["Nóng chảy và bay hơi.", "Nóng chảy và đông đặc.", "Bay hơi và đông đặc.", "Bay hơi và ngưng tụ."], "ans": 1, "exp": "Quá trình đúc tượng đồng:<br>• <b>Nóng chảy:</b> Đồng ở thể rắn được nung nóng đến nhiệt độ nóng chảy, chuyển sang thể lỏng.<br>• <b>Đổ khuôn:</b> Đồng lỏng được đổ vào khuôn có hình dạng mong muốn.<br>• <b>Đông đặc:</b> Đồng lỏng nguội dần và đông đặc lại thành thể rắn, giữ nguyên hình dạng của khuôn, tạo thành tượng đồng.<br><b>Chọn B.</b>"}, {"id": 16, "q": "Trong các đặc điểm hóa hơi sau đây, đặc điểm nào là của sự sôi?", "opts": ["Xảy ra ở bất kì nhiệt độ nào.", "Chỉ xảy ra trên mặt thoáng của chất lỏng.", "Chỉ xảy ra trong lòng chất lỏng.", "Chỉ xảy ra ở một nhiệt độ xác định của chất lỏng."], "ans": 3, "exp": "Sự hóa hơi chia làm hai quá trình: sự bay hơi và sự sôi.<br>Sự bay hơi diễn ra ở bất kì nhiệt độ nào và chỉ xảy ra trên mặt thoáng của chất lỏng.<br>Sự sôi là quá trình hóa hơi đặc biệt, xảy ra ở cả bên trong lòng và trên mặt thoáng của chất lỏng. Đặc điểm quan trọng của sự sôi là nó chỉ xảy ra ở một nhiệt độ xác định (gọi là nhiệt độ sôi, phụ thuộc vào áp suất chất khí trên mặt thoáng).<br><b>Chọn D.</b>"}, {"id": 17, "q": "Trong các đặc điểm hóa hơi sau đây, đặc điểm nào <b>không phải</b> là của sự sôi?", "opts": ["Xảy ra ở một nhiệt độ xác định của chất lỏng.", "Xảy ra ở cả trong lòng lẫn mặt thoáng của chất lỏng.", "Xảy ra ở bất kì nhiệt độ nào.", "Trong suốt quá trình diễn ra hiện tượng này, nhiệt độ của chất lỏng không thay đổi."], "ans": 2, "exp": "Sự sôi là quá trình hóa hơi đặc biệt, xảy ra ở cả bên trong lòng chất lỏng (tạo ra các bọt khí) và trên mặt thoáng của chất lỏng. Quá trình này chỉ xảy ra ở một nhiệt độ xác định và trong suốt quá trình sôi, nhiệt độ của chất lỏng không thay đổi. Do đó, các đặc điểm A, B và D là của sự sôi.<br>Đặc điểm “xảy ra ở bất kì nhiệt độ nào” là tính chất của sự bay hơi, không phải của sự sôi.<br><b>Chọn C.</b>"}, {"id": 18, "q": "Đưa cốc nước lạnh ra ngoài trời nóng thì thấy xuất hiện một lớp nước bám ngoài thành cốc. Đó là do hiện tượng", "opts": ["bay hơi.", "nóng chảy.", "thăng hoa.", "ngưng tụ."], "ans": 3, "exp": "A. Sai. Bay hơi: là quá trình chuyển từ thể lỏng sang thể khí, ngược lại với hiện tượng đang xảy ra.<br>B. Sai. Nóng chảy: là quá trình chuyển từ thể rắn sang thể lỏng.<br>C. Sai. Thăng hoa: là quá trình chuyển trực tiếp từ thể rắn sang thể khí.<br>D. Đúng. Ngưng tụ: hơi nước trong không khí xung quanh gặp thành cốc lạnh nên ngưng tụ thành các giọt nước nhỏ bám ngoài thành cốc.<br><b>Chọn D.</b>"}, {"id": 19, "q": "Ở điều kiện thường, iot là chất rắn dạng tinh thể màu đen tím. Khi đun nóng, iot có sự thăng hoa. Vậy sự thăng hoa của iot là sự chuyển trạng thái từ thể", "opts": ["lỏng sang rắn.", "rắn sang lỏng.", "rắn sang khí.", "khí sang rắn."], "ans": 2, "exp": "Sự thăng hoa là quá trình chuyển trực tiếp của một chất từ thể rắn sang thể khí (hoặc hơi) mà không trải qua trạng thái lỏng trung gian. Do đó, hiện tượng iot thăng hoa khi đun nóng chính là sự chuyển trạng thái từ thể rắn sang thể khí.<br><b>Chọn C.</b>"}, {"id": 20, "q": "Khi một chất lỏng đang sôi thì năng lượng mà các phân tử chất lỏng nhận được lúc này dùng để", "opts": ["phá vỡ các liên kết với các phân tử xung quanh.", "giảm nhiệt độ của chất lỏng.", "tạo ra lực liên kết với các phân tử xung quanh.", "tăng nhiệt độ của chất lỏng."], "ans": 0, "exp": "Khi một chất lỏng đang sôi, quá trình hóa hơi xảy ra ở nhiệt độ xác định (nhiệt độ sôi). Trong suốt thời gian sôi, nhiệt độ của chất lỏng không thay đổi. Do đó, năng lượng (nhiệt lượng) cung cấp cho khối chất lỏng lúc này không làm tăng động năng của các phân tử (không làm tăng nhiệt độ) mà được dùng để thắng lực tương tác, phá vỡ các liên kết với các phân tử xung quanh, giúp các phân tử chất lỏng tách rời nhau và chuyển sang trạng thái khí.<br><b>Chọn A.</b>"}, {"id": 21, "q": "Trong quá trình sôi, năng lượng mà các phân tử chất lỏng nhận thêm dùng để", "opts": ["phá vỡ liên kết giữa các phân tử và làm tăng nhiệt độ của chất lỏng.", "phá vỡ liên kết giữa các phân tử mà không làm tăng nhiệt độ của chất lỏng.", "tăng cường lực liên kết giữa các phân tử và làm tăng nhiệt độ của chất lỏng.", "tăng cường lực liên kết giữa các phân tử mà không làm tăng nhiệt độ của chất lỏng."], "ans": 1, "exp": "Trong quá trình chuyển thể từ lỏng sang khí (sự sôi), toàn bộ nhiệt lượng mà khối chất lỏng nhận được đều dùng để thực hiện công thắng lực liên kết giữa các phân tử chất lỏng, giúp chúng bứt ra ngoài hóa thành hơi. Trong suốt quá trình sôi này, nhiệt độ của khối chất lỏng được giữ nguyên không đổi.<br><b>Chọn B.</b>"}, {"id": 22, "q": "Trong các phát biểu sau đây về sự bay hơi và sự sôi của chất lỏng, phát biểu nào <b>sai</b>?", "opts": ["Sự sôi chỉ xảy ra ở nhiệt độ sôi.", "Sự sôi là sự hóa hơi xảy ra ở cả mặt thoáng và trong lòng khối chất lỏng.", "Sự bay hơi là sự hóa hơi chỉ xảy ra ở mặt thoáng của khối chất lỏng.", "Sự bay hơi chỉ xảy ra ở một nhiệt độ nhất định."], "ans": 3, "exp": "Sự bay hơi là quá trình hóa hơi xảy ra ở mặt thoáng của chất lỏng và có thể diễn ra ở mọi nhiệt độ, không phải ở một nhiệt độ nhất định. Tốc độ bay hơi phụ thuộc vào nhiệt độ, gió, diện tích mặt thoáng và bản chất của chất lỏng.<br><b>Chọn D.</b>"}, {"id": 23, "q": "Theo mô hình động học phân tử, sự khác biệt về cấu trúc của chất rắn, chất lỏng, chất khí là do sự khác biệt về", "opts": ["thành phần các phân tử cấu tạo của mỗi chất.", "kích thước của các phân tử cấu tạo của mỗi chất.", "độ lớn của lực tương tác giữa các phân tử trong mỗi chất.", "số lượng phân tử cấu tạo nên mỗi chất."], "ans": 2, "exp": "Mô hình động học phân tử chỉ ra rằng khoảng cách và độ lớn của lực tương tác giữa các phân tử quyết định trạng thái tồn tại của vật chất. Lực tương tác rất mạnh tạo nên thể rắn, lực tương tác yếu hơn tạo nên thể lỏng và lực tương tác rất yếu tạo nên thể khí.<br><b>Chọn C.</b>"}, {"id": 24, "q": "Mô hình động học phân tử có thể dùng để giải thích cấu trúc của các chất rắn, chất lỏng và chất khí. Nhận định nào sau đây <b>chưa đúng</b>?", "opts": ["Các chất rắn có hình dạng và thể tích xác định vì các phân tử cấu tạo nên nó đứng yên tại chỗ.", "Các chất khí dễ nén hơn các chất lỏng vì lực liên kết giữa các phân tử chất khí nhỏ hơn lực liên kết giữa các phân tử chất lỏng.", "Các chất lỏng không có hình dạng xác định vì các phân tử cấu tạo nên chất lỏng vừa dao động quanh những vị trí cân bằng, vừa có thể dời từ vị trí này sang vị trí khác.", "Các chất rắn, lỏng, khí được cấu tạo từ các nguyên tử, phân tử."], "ans": 0, "exp": "Trong chất rắn, các phân tử không “đứng yên tại chỗ” mà chúng luôn dao động nhiệt xung quanh các vị trí cân bằng cố định trong mạng tinh thể.<br><b>Chọn A.</b>"}, {"id": 25, "q": "Năm 1827 Robert Brown làm thí nghiệm để quan sát chuyển động nhiệt của hạt phấn hoa trong cốc chứa nước bằng kính hiển vi. Nhận xét nào sau đây <b>không đúng</b>?", "opts": ["Các hạt phấn hoa chuyển động hỗn loạn, không ngừng.", "Nhiệt độ càng cao thì hạt phấn hoa chuyển động càng chậm.", "Các hạt phấn hoa bị các phân tử nước va đập vào.", "Quỹ đạo của hạt phấn hoa có dạng gấp khúc và không theo quy luật."], "ans": 1, "exp": "Chuyển động Brown là chuyển động nhiệt. Nhiệt độ càng cao, các phân tử nước chuyển động càng nhanh, va đập vào các hạt phấn hoa càng mạnh khiến hạt phấn hoa chuyển động càng nhanh chứ không phải chậm đi.<br><b>Chọn B.</b>"}, {"id": 26, "q": "Khi một khối chất lỏng bay hơi, nếu coi không có trao đổi nhiệt với môi trường bên ngoài thì", "opts": ["nhiệt độ của khối chất lỏng tăng.", "nhiệt độ của khối chất lỏng giảm.", "khối lượng phân tử tăng.", "nhiệt độ của khối chất lỏng không đổi."], "ans": 1, "exp": "Quá trình bay hơi là quá trình thu nhiệt (để các phân tử thắng lực liên kết và thoát ra mặt thoáng). Nếu không có trao đổi nhiệt với môi trường ngoài, chất lỏng phải tự tiêu hao nội năng của chính nó để cung cấp nhiệt lượng cho quá trình hóa hơi, dẫn đến nhiệt độ của khối chất lỏng giảm xuống.<br><b>Chọn B.</b>"}, {"id": 27, "q": "Theo mô hình động học phân tử, nhiệt độ của vật cao hay thấp là do", "opts": ["khối lượng của các phân tử là nặng hay nhẹ.", "mật độ các phân tử là lớn hay nhỏ.", "số phân tử cấu tạo nên vật là nhiều hay ít.", "các phân tử cấu tạo nên vật chuyển động nhanh hay chậm."], "ans": 3, "exp": "Nhiệt độ của vật là đại lượng vĩ mô đặc trưng cho động năng tịnh tiến trung bình của các phân tử cấu tạo nên vật. Phân tử chuyển động nhiệt càng nhanh thì nhiệt độ của vật càng cao và ngược lại.<br><b>Chọn D.</b>"}, {"id": 28, "q": "Chuyển động của các hạt phấn hoa trong thí nghiệm của Brown chứng tỏ", "opts": ["Hạt phấn hoa hút và đẩy các phân tử nước.", "Các phân tử nước hút và đẩy hạt phấn hoa.", "Các phân tử nước lúc thì đứng yên, lúc thì chuyển động.", "Các phân tử nước không đứng yên mà chuyển động không ngừng."], "ans": 3, "exp": "Hạt phấn hoa chuyển động hỗn loạn là do sự va chạm không cân bằng từ mọi hướng của các phân tử nước vào hạt phấn hoa. Điều này chứng tỏ bản thân các phân tử nước luôn chuyển động nhiệt hỗn loạn, không ngừng.<br><b>Chọn D.</b>"}, {"id": 29, "q": "Vào mùa đông, khi hà hơi vào gương thì thấy gương bị mờ đi. Nguyên nhân được giải thích bằng sự chuyển thể nào sau đây?", "opts": ["Đông đặc.", "Nóng chảy.", "Bay hơi.", "Ngưng tụ."], "ans": 3, "exp": "Trong hơi thở của con người có chứa nhiều hơi nước. Khi hà hơi vào mặt gương lạnh (vào mùa đông), hơi nước gặp lạnh nên ngưng tụ thành các hạt nước nhỏ li ti bám trên bề mặt, làm cho gương bị mờ.<br><b>Chọn D.</b>"}, {"id": 30, "q": "Chuyển động nào sau đây là <b>đúng</b> đối với các phân tử ở thể lỏng?", "opts": ["Chuyển động hỗn loạn nhưng có lúc đứng yên.", "Dao động xung quanh các vị trí cân bằng cố định.", "Chuyển động hoàn toàn tự do.", "Dao động xung quanh các vị trí cân bằng không cố định."], "ans": 3, "exp": "Đặc trưng chuyển động của các phân tử chất lỏng là dao động xung quanh các vị trí cân bằng, nhưng các vị trí cân bằng này không cố định mà liên tục thay đổi (dời chỗ). Do đó chất lỏng có tính linh động và không có hình dạng xác định.<br><b>Chọn D.</b>"}, {"id": 31, "q": "Tốc độ bay hơi của một chất lỏng <b>không</b> phụ thuộc vào yếu tố nào sau đây?", "opts": ["Khối lượng của chất lỏng.", "Diện tích mặt thoáng của chất lỏng.", "Nhiệt độ của chất lỏng.", "Tốc độ gió trên bề mặt chất lỏng."], "ans": 0, "exp": "Tốc độ bay hơi của chất lỏng phụ thuộc vào 4 yếu tố: Bản chất của chất lỏng, nhiệt độ, diện tích mặt thoáng và tốc độ gió trên bề mặt. Nó hoàn toàn không phụ thuộc vào khối lượng của khối chất lỏng đó.<br><b>Chọn A.</b>"}, {"id": 32, "q": "Sắp xếp nào sau đây đúng với khoảng cách trung bình giữa các phân tử theo thứ tự tăng dần?", "opts": ["Rắn, khí, lỏng.", "Lỏng, rắn, khí.", "Rắn, lỏng, khí.", "Khí, lỏng, rắn."], "ans": 2, "exp": "Trong chất rắn, các phân tử xếp rất chặt khít (khoảng cách nhỏ nhất). Trong chất lỏng, khoảng cách giữa các phân tử lớn hơn chất rắn. Trong chất khí, các phân tử ở cách xa nhau rất nhiều (khoảng cách lớn nhất). Vậy thứ tự tăng dần là: Rắn, lỏng, khí.<br><b>Chọn C.</b>"}, {"id": 33, "q": "Vào ban đêm, hơi nước trong không khí chuyển thành các giọt sương. Đó là quá trình", "opts": ["hóa hơi.", "nóng chảy.", "ngưng tụ.", "đông đặc."], "ans": 2, "exp": "Quá trình chuyển từ thể khí (hơi nước) sang thể lỏng (giọt sương) khi nhiệt độ môi trường giảm xuống vào ban đêm được gọi là quá trình ngưng tụ.<br><b>Chọn C.</b>"}, {"id": 34, "q": "Phát biểu nào sau đây là <b>đúng</b> khi nói về các trạng thái rắn, lỏng, khí của vật chất?", "opts": ["Chất khí không có hình dạng và thể tích xác định.", "Chất lỏng không có thể tích riêng xác định.", "Lực tương tác giữa các nguyên tử, phân tử trong chất rắn là rất yếu.", "Trong chất lỏng các nguyên tử, phân tử dao động quanh vị trí cân bằng cố định."], "ans": 0, "exp": "Theo mô hình động học phân tử về cấu tạo chất:<br>• Chất khí có lực tương tác giữa các phân tử rất yếu nên các phân tử chuyển động hoàn toàn hỗn độn. Do đó, chất khí không có hình dạng và thể tích xác định (chúng chiếm toàn bộ thể tích và mang hình dạng của bình chứa). Phát biểu A đúng.<br>• Phát biểu B sai vì chất lỏng có thể tích riêng xác định.<br>• Phát biểu C sai vì lực tương tác giữa các nguyên tử, phân tử trong chất rắn là rất mạnh.<br>• Phát biểu D sai vì trong chất lỏng, các phân tử dao động quanh các vị trí cân bằng không cố định.<br><b>Chọn A.</b>"}, {"id": 35, "q": "Với mô hình động học phân tử, sự khác biệt về độ lớn của lực tương tác giữa các phân tử trong chất rắn, chất lỏng, chất khí dẫn đến sự", "opts": ["khác biệt về cấu trúc của chúng.", "đồng nhất về cấu trúc của chúng.", "đồng nhất về khối lượng của chúng.", "khác biệt về khối lượng của chúng."], "ans": 0, "exp": "Lực tương tác phân tử đóng vai trò liên kết các hạt. Sự khác biệt về độ lớn của lực này quyết định khoảng cách và trật tự sắp xếp của các hạt, từ đó dẫn đến sự khác biệt về cấu trúc không gian (thể rắn, lỏng, khí) của vật chất.<br><b>Chọn A.</b>"}, {"id": 36, "q": "Trong các thiết bị sau đây, thiết bị nào hoạt động dựa vào sự bay hơi của chất lỏng:", "opts": ["Máy sưởi.", "Bếp từ.", "Lò vi sóng.", "Máy điều hòa nhiệt độ."], "ans": 3, "exp": "Máy điều hòa nhiệt độ (và tủ lạnh) hoạt động dựa trên sự tuần hoàn của môi chất lạnh (gas). Gas lỏng bay hơi ở dàn lạnh sẽ thu nhiệt (làm mát phòng), sau đó bị máy nén ép chuyển thành thể khí áp suất cao, di chuyển ra dàn nóng để ngưng tụ và tỏa nhiệt ra môi trường.<br><b>Chọn D.</b>"}, {"id": 37, "q": "Gọi d<sub>r</sub>, d<sub>l</sub>, d<sub>k</sub> lần lượt là khoảng cách trung bình giữa các phân tử của cùng một chất ở thể rắn, thể lỏng và thể khí. Sắp xếp theo thứ tự tăng dần là", "opts": ["d<sub>k</sub>; d<sub>r</sub>; d<sub>l</sub>.", "d<sub>r</sub>; d<sub>l</sub>; d<sub>k</sub>.", "d<sub>l</sub>; d<sub>r</sub>; d<sub>k</sub>.", "d<sub>r</sub>; d<sub>k</sub>; d<sub>l</sub>."], "ans": 1, "exp": "Do lực tương tác phân tử ở thể rắn là mạnh nhất, tiếp đến là thể lỏng và yếu nhất ở thể khí, nên khoảng cách trung bình giữa các phân tử tương ứng theo thứ tự tăng dần phải là từ thể rắn, đến thể lỏng và cuối cùng là thể khí: d<sub>r</sub> &lt; d<sub>l</sub> &lt; d<sub>k</sub> (tức d<sub>r</sub>; d<sub>l</sub>; d<sub>k</sub>).<br><b>Chọn B.</b>"}, {"id": 38, "q": "Chất nào sau đây có thể tích xác định?", "opts": ["Chất lỏng và chất khí.", "Chất khí.", "Chất rắn và chất khí.", "Chất rắn và chất lỏng."], "ans": 3, "exp": "Chất rắn có hình dạng và thể tích xác định. Chất lỏng không có hình dạng xác định (phụ thuộc bình chứa) nhưng vẫn có thể tích xác định vì lực tương tác phân tử đủ mạnh để giữ các phân tử ở gần nhau. Chất khí không có thể tích xác định.<br><b>Chọn D.</b>"}, {"id": 39, "q": "Hiện tượng nồm ẩm diễn ra ở miền Bắc Việt Nam vào cuối mùa đông và đầu mùa xuân. Trong ngày nồm, trên các bề mặt kính cửa sổ, tường nhà,... xuất hiện các giọt nước. Hiện tượng này là kết quả của quá trình", "opts": ["ngưng tụ.", "đông đặc.", "ngưng kết.", "bay hơi."], "ans": 0, "exp": "Không khí nồm mang theo lượng hơi ẩm rất cao (độ ẩm bão hòa). Khi khối không khí này tiếp xúc với các bề mặt lạnh (như kính, nền nhà có nhiệt độ thấp hơn điểm sương), hơi nước sẽ chuyển thể từ khí sang lỏng, đây chính là quá trình ngưng tụ.<br><b>Chọn A.</b>"}, {"id": 40, "q": "Đá khô (dry ice) là tên gọi của carbon dioxide (CO<sub>2</sub>) ở dạng đóng băng (thể rắn). Ở điều kiện áp suất khí quyển, đá khô gặp nước sẽ chuyển sang thể khí. Người ta ứng dụng hiện tượng này của đá khô để tạo khói trong tổ chức sự kiện, giải trí,... Hiện tượng tạo khói của đá khô liên quan đến sự chuyển thể nào sau đây?", "opts": ["sự thăng hoa.", "sự hóa hơi.", "sự ngưng kết.", "sự nóng chảy."], "ans": 0, "exp": "Quá trình một chất chuyển trực tiếp từ thể rắn sang thể khí mà không qua trạng thái lỏng được gọi là sự thăng hoa. Theo dữ liệu đề bài, đá khô CO<sub>2</sub> ở thể rắn chuyển trực tiếp sang thể khí ở điều kiện áp suất khí quyển, do đó hiện tượng này chính là sự thăng hoa.<br><b>Chọn A.</b>"}, {"id": 41, "q": "Đặc điểm của chất rắn là", "opts": ["các phân tử chuyển động hỗn loạn không ngừng.", "chiếm toàn bộ thể tích của bình chứa.", "có lực tương tác giữa các phân tử rất mạnh.", "không có hình dạng cố định."], "ans": 2, "exp": "Trong chất rắn, khoảng cách giữa các phân tử rất nhỏ nên lực tương tác (lực hút và lực đẩy) giữa các phân tử là rất mạnh, giữ cho các phân tử dao động quanh các nút mạng tinh thể cố định. Do đó, chất rắn có hình dạng và thể tích xác định.<br><b>Chọn C.</b>"}, {"id": 42, "q": "Khi đi tiêm vắc-xin, các bác sĩ thường xoa một lớp cồn lên da trước khi tiêm. Khi thoa cồn lên da, người được tiêm vắc-xin sẽ có cảm giác lạnh trên vùng da đó là vì", "opts": ["cồn thu nhiệt lượng từ lớp da và bay hơi.", "bác sĩ thực hiện công làm nội năng của da giảm.", "lớp da hấp thụ hơi lạnh từ cồn.", "lớp da thực hiện công làm cồn bay hơi."], "ans": 0, "exp": "Cồn là chất lỏng có nhiệt độ sôi thấp, rất dễ bay hơi ở nhiệt độ phòng. Quá trình bay hơi là quá trình thu nhiệt. Cồn trên da sẽ lấy nhiệt lượng trực tiếp từ vùng da đó để hóa hơi, làm cho nhiệt độ vùng da giảm xuống, gây ra cảm giác lạnh.<br><b>Chọn A.</b>"}, {"id": 43, "q": "Khi đun một ấm nước, lúc nước đang sôi, dù tiếp tục được cung cấp nhiệt lượng thì nhiệt độ vẫn ở 100 °C cho đến khi cạn nước. Phát biểu nào sau đây là <b>đúng</b>?", "opts": ["Việc đun với công suất nhiệt cao hơn sẽ làm nhiệt độ sôi của nước cao hơn 100 °C.", "Do nhiệt độ của nước không thay đổi nên nội năng của khối nước trong ấm không đổi.", "Nhiệt lượng cung cấp cho nước đang sôi làm tăng tốc độ trung bình của các phân tử nước.", "Nhiệt lượng cung cấp cho nước đang sôi dùng để phá vỡ liên kết giữa các phân tử nước."], "ans": 3, "exp": "Khi nước đã đạt đến nhiệt độ sôi, nhiệt năng cung cấp thêm không làm tăng động năng tịnh tiến trung bình của các phân tử (nên nhiệt độ không tăng), mà toàn bộ năng lượng đó được chuyển hóa thành công để phá vỡ các liên kết phân tử, tách các phân tử nước ra khỏi nhau để chuyển sang trạng thái khí.<br><b>Chọn D.</b>"}, {"id": 44, "q": "Một khối chất lỏng có đặc điểm nào sau đây?", "opts": ["Có hình dạng xác định nhưng không có thể tích xác định.", "Có thể tích xác định nhưng không có hình dạng xác định.", "Không có thể tích và hình dạng xác định.", "Có thể tích và hình dạng xác định."], "ans": 1, "exp": "Theo mô hình động học phân tử về cấu tạo chất, lực tương tác giữa các phân tử chất lỏng lớn hơn chất khí nhưng nhỏ hơn chất rắn. Các phân tử chất lỏng dao động quanh các vị trí cân bằng có thể di chuyển được. Do đó, một khối chất lỏng có thể tích riêng xác định nhưng không có hình dạng xác định, chúng mang hình dạng của phần bình chứa nó.<br><b>Chọn B.</b>"}, {"id": 45, "q": "Những quá trình chuyển thể nào sau đây thu nhiệt lượng?", "opts": ["Nóng chảy và ngưng tụ.", "Nóng chảy và sôi.", "Đông đặc và ngưng tụ.", "Đông đặc và sôi."], "ans": 1, "exp": "Để vật chất chuyển từ thể có mức độ trật tự cao sang thể có mức độ trật tự thấp hơn (Rắn → Lỏng, Lỏng → Khí), hệ cần phải thu nhiệt lượng để phá vỡ các liên kết phân tử. Do đó, quá trình nóng chảy (Rắn → Lỏng) và sôi/bay hơi (Lỏng → Khí) là các quá trình thu nhiệt lượng.<br><b>Chọn B.</b>"}, {"id": 46, "q": "Một khối chất mà các phân tử tạo nên nó dao động quanh vị trí cân bằng thì khối chất đó", "opts": ["ở thể lỏng hoặc khí.", "ở thể rắn hoặc lỏng.", "ở thể rắn hoặc khí.", "chỉ ở thể rắn."], "ans": 1, "exp": "Đặc điểm “dao động quanh vị trí cân bằng” là tính chất chung của cả thể rắn và thể lỏng. Trong chất rắn, các vị trí cân bằng là cố định. Trong chất lỏng, các vị trí cân bằng có thể dịch chuyển theo thời gian. Chất khí thì các phân tử chuyển động tự do.<br><b>Chọn B.</b>"}];
+const P2_DATA = [{"id": 1, "q": "Cho biết các phát biểu sau đây đúng hay sai?", "items": [{"label": "a", "text": "Chất khí không có hình dạng và thể tích riêng, luôn chiếm toàn bộ thể tích bình chứa và có thể nén được dễ dàng.", "ans": true}, {"label": "b", "text": "Vật ở thể rắn có thể tích và hình dạng riêng, rất khó nén ở điều kiện thường.", "ans": true}, {"label": "c", "text": "Vật ở thể lỏng có thể tích riêng nhưng không có hình dạng riêng.", "ans": true}, {"label": "d", "text": "Không thể chuyển trực tiếp một chất từ thể khí sang thể rắn.", "ans": false}], "exp": "<b>a) Đúng.</b> Chất khí không có hình dạng và thể tích riêng, vì các phân tử khí di chuyển tự do và lấp đầy toàn bộ không gian của bình chứa. Chúng có thể dễ dàng bị nén lại do khoảng cách giữa các phân tử rất lớn.<br><b>b) Đúng.</b> Chất rắn, bao gồm cả chất rắn vô định hình và chất rắn tinh thể, có thể tích và hình dạng riêng. Ở điều kiện thường chúng rất khó nén vì các phân tử trong chất rắn được sắp xếp chặt chẽ.<br><b>c) Đúng.</b> Chất lỏng có thể tích riêng nhưng không có hình dạng cố định. Hình dạng của chất lỏng thay đổi theo hình dạng của vật chứa, nhưng thể tích của nó vẫn không đổi.<br><b>d) Sai.</b> Một chất có thể chuyển trực tiếp từ thể khí sang thể rắn qua quá trình ngưng kết (thăng hoa ngược). Ví dụ như sự hình thành sương giá là quá trình ngưng kết từ hơi nước trong không khí thành băng."}, {"id": 2, "q": "Cho biết các phát biểu sau đây đúng hay sai khi nói về lực liên kết giữa các phân tử?", "items": [{"label": "a", "text": "Khoảng cách giữa các phân tử lớn thì lực liên kết giữa chúng yếu.", "ans": true}, {"label": "b", "text": "Các phân tử sắp xếp càng có trật tự thì lực liên kết giữa chúng càng mạnh.", "ans": true}, {"label": "c", "text": "Lực liên kết giữa các phân tử ở thể lỏng mạnh hơn lực liên kết giữa các phân tử ở thể rắn.", "ans": false}, {"label": "d", "text": "Do lực liên kết giữa các phân tử khí rất yếu nên chất khí chuyển động hỗn loạn.", "ans": true}], "exp": "<b>a) Đúng.</b> Khi khoảng cách giữa các phân tử lớn, lực liên kết giữa chúng sẽ yếu hơn do lực tương tác giữa các phân tử giảm dần theo khoảng cách.<br><b>b) Đúng.</b> Khi các phân tử sắp xếp càng có trật tự (ví dụ như trong chất rắn tinh thể), lực liên kết giữa chúng thường mạnh hơn vì các phân tử ở gần nhau và tương tác mạnh mẽ.<br><b>c) Sai.</b> Lực liên kết giữa các phân tử ở thể rắn mạnh hơn lực liên kết giữa các phân tử ở thể lỏng. Ở thể rắn, các phân tử được sắp xếp chặt chẽ và trật tự hơn, do đó lực liên kết mạnh hơn so với thể lỏng.<br><b>d) Đúng.</b> Do lực liên kết giữa các phân tử khí rất yếu, các phân tử khí có thể di chuyển tự do và hỗn loạn trong không gian, chiếm toàn bộ thể tích của bình chứa."}, {"id": 3, "q": "Cho các phát biểu sau đây đúng hay sai?", "items": [{"label": "a", "text": "Một chất có khối lượng nhất định nhưng khi ở các thể khác nhau thì sẽ khác nhau về thể tích.", "ans": true}, {"label": "b", "text": "Một chất có khối lượng nhất định nhưng khi ở các thể khác nhau thì sẽ khác nhau về kích thước nguyên tử.", "ans": false}, {"label": "c", "text": "Một chất có khối lượng nhất định nhưng khi ở các thể khác nhau thì sẽ khác nhau về khối lượng riêng.", "ans": true}, {"label": "d", "text": "Một chất có khối lượng nhất định nhưng khi ở các thể khác nhau thì sẽ khác nhau về trật tự của các nguyên tử.", "ans": true}], "exp": "<b>a) Đúng.</b> Một chất có khối lượng nhất định nhưng khi ở các thể khác nhau (rắn, lỏng, khí) sẽ có thể tích khác nhau. Ví dụ, thể tích của một chất ở trạng thái khí thường lớn hơn rất nhiều so với thể tích của nó ở trạng thái rắn hoặc lỏng.<br><b>b) Sai.</b> Kích thước của các nguyên tử trong một chất không thay đổi khi chất đó chuyển từ thể này sang thể khác. Thay đổi về thể chỉ ảnh hưởng đến khoảng cách giữa các nguyên tử, chứ không làm thay đổi kích thước của nguyên tử.<br><b>c) Đúng.</b> Khối lượng riêng của một chất phụ thuộc vào thể tích mà chất đó chiếm. Khi chất chuyển sang các thể khác nhau, thể tích thay đổi, dẫn đến sự thay đổi về khối lượng riêng.<br><b>d) Đúng.</b> Trật tự sắp xếp của các nguyên tử trong một chất có thể thay đổi khi chất đó chuyển từ thể này sang thể khác. Ví dụ, các nguyên tử trong chất rắn thường sắp xếp theo một trật tự đều đặn hơn so với trong chất lỏng hoặc khí."}, {"id": 4, "q": "Cho các phát biểu sau:", "note": "Lưu ý dành cho giáo viên: Trong tài liệu PDF nguồn (trang 12), Câu 4 (Phần 2) bị khuyết mục Lời giải. Hệ thống đã bổ sung đáp án và lời giải chi tiết chuẩn xác để học sinh đối chiếu.", "items": [{"label": "a", "text": "Quá trình nóng chảy là chuyển từ thể lỏng sang thể rắn.", "ans": false}, {"label": "b", "text": "Quá trình bay hơi là chuyển từ thể lỏng sang thể khí.", "ans": true}, {"label": "c", "text": "Quá trình ngưng tụ là chuyển từ thể khí sang thể lỏng.", "ans": true}, {"label": "d", "text": "Quá trình đông đặc là chuyển từ thể khí sang thể lỏng.", "ans": false}], "exp": "<b>a) Sai.</b> Quá trình nóng chảy là sự chuyển từ thể rắn sang thể lỏng (còn từ thể lỏng sang thể rắn là quá trình đông đặc).<br><b>b) Đúng.</b> Sự bay hơi là quá trình hóa hơi xảy ra trên bề mặt thoáng của chất lỏng, chuyển chất từ thể lỏng sang thể khí.<br><b>c) Đúng.</b> Sự ngưng tụ là quá trình chuyển chất từ thể khí (hoặc hơi) sang thể lỏng.<br><b>d) Sai.</b> Quá trình đông đặc là sự chuyển từ thể lỏng sang thể rắn (còn từ thể khí sang thể lỏng là sự ngưng tụ)."}, {"id": 5, "q": "Hình bên biểu diễn sự thay đổi nhiệt độ theo thời gian của nước khi được đun nóng và khi để nguội. Hãy cho biết các phát biểu sau là đúng hay sai?", "figureId": "fig_p2_q5", "items": [{"label": "a", "text": "Nhiệt độ sôi của nước là 100 °C.", "ans": true}, {"label": "b", "text": "Đoạn BC cho biết nước ở thể rắn, lỏng và khí.", "ans": false}, {"label": "c", "text": "Thời gian nước sôi là 14 phút.", "ans": false}, {"label": "d", "text": "Thời gian bắt đầu đun đến khi nước bắt đầu sôi là 10 phút.", "ans": true}], "exp": "<b>a) Đúng.</b> Nhiệt độ tại đoạn BC trên đồ thị là 100 °C, đây là nhiệt độ sôi của nước.<br><b>b) Sai.</b> Đoạn BC trên đồ thị thể hiện quá trình nước đang sôi, nghĩa là nó chuyển từ thể lỏng sang thể khí. Không có sự xuất hiện của thể rắn trong đoạn này.<br><b>c) Sai.</b> Thời gian nước sôi được thể hiện bởi độ dài của đoạn BC; mỗi 1 ô ngang ứng với 2 phút, kéo dài từ phút thứ 10 đến phút thứ 14, tức là: 14 − 10 = 4 phút chứ không phải 14 phút.<br><b>d) Đúng.</b> Đoạn AB trên đồ thị cho thấy thời gian từ lúc bắt đầu đun (0 phút) đến khi nước bắt đầu sôi là 10 phút."}, {"id": 6, "q": "Hình bên là đường biểu diễn sự thay đổi nhiệt độ theo thời gian của chất X (bình đựng chất X hở). Chọn phát biểu đúng hoặc sai trong các phát biểu sau.", "figureId": "fig_p2_q6", "items": [{"label": "a", "text": "Ở 120 °C chất khí bắt đầu hóa lỏng, thời gian bắt đầu hóa lỏng đến khi hóa lỏng hoàn toàn là 7 phút.", "ans": false}, {"label": "b", "text": "Nhiệt độ đông đặc của chất X là 40 °C.", "ans": true}, {"label": "c", "text": "Ở nhiệt độ 120 °C chất X chỉ tồn tại ở thể lỏng và khí.", "ans": true}, {"label": "d", "text": "Ở nhiệt độ 20 °C chất X chỉ tồn tại ở thể rắn.", "ans": true}], "exp": "<b>a) Sai.</b> Ở 120 °C, chất X bắt đầu hóa lỏng, nhưng thời gian bắt đầu hóa lỏng đến khi hóa lỏng hoàn toàn chỉ là từ phút thứ 3 đến phút thứ 7, tức là 7 − 3 = 4 phút, không phải 7 phút.<br><b>b) Đúng.</b> Nhiệt độ đông đặc của chất X là 40 °C, điều này được thể hiện bởi đoạn nằm ngang từ phút thứ 9 đến phút thứ 11, nơi chất X chuyển từ thể lỏng sang thể rắn.<br><b>c) Đúng.</b> Ở nhiệt độ 120 °C, chất X chỉ tồn tại ở thể lỏng và khí. Đoạn đồ thị nằm ngang ở nhiệt độ này cho thấy quá trình chuyển từ khí sang lỏng (ngưng tụ).<br><b>d) Đúng.</b> Ở nhiệt độ 20 °C, chất X chỉ tồn tại ở thể rắn. Sau phút thứ 11, chất X đã hoàn toàn ở trạng thái rắn và nhiệt độ tiếp tục giảm mà không có sự thay đổi trạng thái."}, {"id": 7, "q": "Quá trình nóng chảy và đông đặc có nhiều ứng dụng trong đời sống và kỹ thuật.", "items": [{"label": "a", "text": "Khi chất rắn kết tinh đang nóng chảy thì nhiệt độ của nó không đổi.", "ans": true}, {"label": "b", "text": "Các chất rắn đều có nhiệt độ nóng chảy xác định.", "ans": false}, {"label": "c", "text": "Trong quá trình nóng chảy, chất rắn thu nhiệt từ môi trường.", "ans": true}, {"label": "d", "text": "Quá trình đông đặc là quá trình chuyển từ thể lỏng sang thể rắn của các chất.", "ans": true}], "exp": "<b>a) Đúng.</b> Trong suốt quá trình nóng chảy, nhiệt lượng cung cấp cho khối chất rắn kết tinh chỉ dùng để phá vỡ các liên kết trong mạng tinh thể, do đó nhiệt độ của vật không thay đổi.<br><b>b) Sai.</b> Chỉ có chất rắn kết tinh (như nước đá, kim loại, muối,...) mới có nhiệt độ nóng chảy xác định. Các chất rắn vô định hình (như thủy tinh, nhựa, sáp,...) không có cấu trúc mạng tinh thể nên không có nhiệt độ nóng chảy xác định; chúng chỉ mềm dần ra khi bị đun nóng.<br><b>c) Đúng.</b> Quá trình nóng chảy là sự chuyển trạng thái từ thể rắn sang thể lỏng. Để phá vỡ các liên kết tinh thể bền vững, chất rắn bắt buộc phải thu nhiệt lượng từ môi trường.<br><b>d) Đúng.</b> Quá trình đông đặc được định nghĩa là sự chuyển trạng thái của một chất từ thể lỏng sang thể rắn. Đây là quá trình ngược lại với sự nóng chảy."}, {"id": 8, "q": "Năm 1827, nhà bác học Robert Brown khi quan sát các hạt phấn hoa trong nước bằng kính hiển vi đã phát hiện ra rằng chúng chuyển động hỗn loạn, không ngừng. Hiện tượng này, được gọi là chuyển động Brown, là một bằng chứng thực nghiệm quan trọng cho thuyết động học phân tử.", "figureId": "fig_p2_q8", "items": [{"label": "a", "text": "Chuyển động của hạt phấn hoa là kết quả của các va chạm không ngừng từ các phân tử nước khi chúng chuyển động nhiệt.", "ans": true}, {"label": "b", "text": "Nếu tăng nhiệt độ của nước, chuyển động của các hạt phấn hoa sẽ trở nên nhanh và hỗn loạn hơn.", "ans": true}, {"label": "c", "text": "Nếu thay hạt phấn hoa bằng các hạt có kích thước nhỏ hơn, chuyển động hỗn loạn của chúng quan sát được sẽ càng rõ rệt và nhanh hơn.", "ans": true}, {"label": "d", "text": "Chuyển động của hạt phấn hoa là do các phân tử nước không ngừng tạo thành các lực hút và đẩy lên hạt phấn hoa.", "ans": false}], "exp": "<b>a) Đúng.</b> Các phân tử nước chuyển động nhiệt hỗn loạn, va chạm vào các hạt phấn hoa từ mọi phía. Do kích thước hạt phấn hoa đủ nhỏ, các lực va chạm này không cân bằng nhau, tạo ra hợp lực khác không làm hạt phấn hoa chuyển động.<br><b>b) Đúng.</b> Khi nhiệt độ tăng, động năng của các phân tử nước tăng lên nên chúng chuyển động nhiệt càng nhanh. Do đó, các phân tử nước va chạm vào hạt phấn hoa càng mạnh và tần suất cao hơn, làm hạt phấn hoa chuyển động nhanh và hỗn loạn hơn.<br><b>c) Đúng.</b> Với các hạt có kích thước và khối lượng nhỏ hơn, số lượng phân tử nước va chạm vào chúng ít hơn, dẫn đến sự chênh lệch lực va chạm từ các hướng (sự bất đối xứng) càng lớn. Đồng thời, khối lượng hạt nhỏ sẽ thu gia tốc lớn hơn, làm chuyển động quan sát được rõ rệt hơn.<br><b>d) Sai.</b> Nguyên nhân gây ra chuyển động Brown là do tác dụng lực đẩy cơ học từ sự va chạm của các phân tử nước đang chuyển động nhiệt hỗn loạn, không phải do lực tương tác phân tử (lực hút, đẩy giữa các phân tử)."}, {"id": 9, "q": "Một chiếc cốc được làm bằng kim loại đựng nước nguội, cốc không có nắp đậy. Người ta làm cho nước trong cốc chuyển từ thể lỏng thành thể khí qua 3 bước sau:<br>• <b>Bước 1:</b> Để cốc nước ở nơi có nắng và gió, lượng nước trong cốc giảm đi.<br>• <b>Bước 2:</b> Đặt cốc nước lên trên ngọn lửa đèn cồn để đun tới khi nước sôi.<br>• <b>Bước 3:</b> Tiếp tục đun sôi nước tới khi cạn hết thì dừng lại.", "items": [{"label": "a", "text": "Quá trình nước chuyển từ thể lỏng thành thể khí được gọi là sự hóa hơi.", "ans": true}, {"label": "b", "text": "Ở bước 2, sự hóa hơi của nước chỉ diễn ra ở trong lòng chất lỏng.", "ans": false}, {"label": "c", "text": "Ở bước 3, nhiệt độ của nước trong cốc tăng liên tục.", "ans": false}, {"label": "d", "text": "Ở bước 1, lượng nước trong cốc giảm đi do có sự bay hơi.", "ans": true}], "exp": "<b>a) Đúng.</b> Sự chuyển từ thể lỏng sang thể khí của mọi chất đều được định nghĩa chung là sự hóa hơi. Quá trình này bao gồm hai hình thức: sự bay hơi và sự sôi.<br><b>b) Sai.</b> Ở bước 2 (đun nước), sự hóa hơi diễn ra ở cả trên bề mặt thoáng của chất lỏng (sự bay hơi) và khi đạt đến nhiệt độ sôi thì xảy ra cả ở trong lòng chất lỏng (tạo ra các bọt khí nổi lên). Việc khẳng định hóa hơi “chỉ diễn ra ở trong lòng chất lỏng” là sai.<br><b>c) Sai.</b> Khi nước đã đạt đến nhiệt độ sôi (100 °C ở áp suất tiêu chuẩn), nếu tiếp tục đun thì toàn bộ nhiệt lượng cung cấp chỉ dùng để chuyển pha từ lỏng sang khí. Trong suốt quá trình đun sôi đó (bước 3), nhiệt độ của nước giữ không đổi cho đến khi cạn hết.<br><b>d) Đúng.</b> Việc để cốc ở nơi có nắng (nhiệt độ cao) và gió làm tăng tốc độ hóa hơi trên bề mặt nước. Quá trình hóa hơi xảy ra trên bề mặt chất lỏng ở nhiệt độ bất kì này được gọi là sự bay hơi, làm lượng nước trong cốc giảm đi."}];
+
+const state = {
+  p1: {}, // qId -> selected option index (0..3)
+  p2: {}, // qId -> { a: true/false, b: ..., c: ..., d: ... }
+  submitted: false
+};
+
+function renderAll() {
+  renderP1();
+  renderP2();
+  renderNav();
+  attachFigures();
+  updateProgress();
+  initBrownSimulation();
+}
+
+function renderP1() {
+  const container = document.getElementById('part1Container');
+  const letters = ['A', 'B', 'C', 'D'];
+  container.innerHTML = P1_DATA.map(q => `
+    <article class="q-card" id="p1_q_${q.id}">
+      <div class="q-top">
+        <div class="q-text"><span class="q-num">Câu ${q.id}</span>${q.q}</div>
+      </div>
+      <div class="options-grid">
+        ${q.opts.map((opt, idx) => `
+          <div class="opt-item" id="p1_${q.id}_opt_${idx}" onclick="selectP1(${q.id}, ${idx})">
+            <span class="opt-letter">${letters[idx]}</span>
+            <span class="opt-text">${opt}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="q-footer">
+        <div class="q-feedback" id="p1_fb_${q.id}"></div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm btn-outline" onclick="checkSingleP1(${q.id})">Kiểm tra câu này</button>
+          <button class="btn btn-sm btn-primary" onclick="toggleExp('p1_exp_${q.id}')">💡 Xem lời giải</button>
+        </div>
+      </div>
+      <div class="exp-box" id="p1_exp_${q.id}">${q.exp}</div>
+    </article>
+  `).join('');
+}
+
+function renderP2() {
+  const container = document.getElementById('part2Container');
+  container.innerHTML = P2_DATA.map(q => `
+    <article class="q-card" id="p2_q_${q.id}">
+      <div class="q-top">
+        <div class="q-text"><span class="q-num">Câu ${q.id}</span>${q.q}</div>
+      </div>
+      ${q.note ? `<div class="teacher-note">ℹ️ ${q.note}</div>` : ''}
+      ${q.figureId ? `
+        <div class="figure-box" id="slot_${q.figureId}">
+          <div id="mount_${q.figureId}"></div>
+          <div class="figure-caption">
+            <span>Hình minh họa Câu ${q.id} (Phần 2)</span>
+            <button class="btn btn-sm btn-outline" onclick="zoomFigure('${q.figureId}')">🔍 Phóng to hình ảnh</button>
+          </div>
+        </div>
+      ` : ''}
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th>Mệnh đề</th>
+            <th class="center">Đúng</th>
+            <th class="center">Sai</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${q.items.map(it => `
+            <tr id="p2_${q.id}_row_${it.label}">
+              <td><b>${it.label})</b> ${it.text}</td>
+              <td class="center">
+                <button class="tf-btn" id="p2_${q.id}_${it.label}_T" onclick="selectP2(${q.id}, '${it.label}', true)">Đúng</button>
+              </td>
+              <td class="center">
+                <button class="tf-btn" id="p2_${q.id}_${it.label}_F" onclick="selectP2(${q.id}, '${it.label}', false)">Sai</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+      <div class="q-footer">
+        <div class="q-feedback" id="p2_fb_${q.id}"></div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm btn-outline" onclick="checkSingleP2(${q.id})">Kiểm tra câu này</button>
+          <button class="btn btn-sm btn-primary" onclick="toggleExp('p2_exp_${q.id}')">💡 Xem lời giải</button>
+        </div>
+      </div>
+      <div class="exp-box" id="p2_exp_${q.id}">${q.exp}</div>
+    </article>
+  `).join('');
+}
+
+function attachFigures() {
+  ['fig_p2_q5', 'fig_p2_q6', 'fig_p2_q8'].forEach(fid => {
+    const mount = document.getElementById('mount_' + fid);
+    const tpl = document.getElementById('tpl_' + fid);
+    if (mount && tpl) {
+      mount.innerHTML = tpl.innerHTML;
+    }
+  });
+}
+
+function renderNav() {
+  const navP1 = document.getElementById('navP1');
+  navP1.innerHTML = P1_DATA.map(q => `
+    <button class="nav-btn" id="nav_p1_${q.id}" onclick="scrollToEl('p1_q_${q.id}')">${q.id}</button>
+  `).join('');
+
+  const navP2 = document.getElementById('navP2');
+  navP2.innerHTML = P2_DATA.map(q => `
+    <button class="nav-btn" id="nav_p2_${q.id}" onclick="scrollToEl('p2_q_${q.id}')">C${q.id}</button>
+  `).join('');
+}
+
+function scrollToEl(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function selectP1(qId, idx) {
+  state.p1[qId] = idx;
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById(`p1_${qId}_opt_${i}`);
+    el.classList.remove('selected', 'correct-ans', 'wrong-ans');
+    if (i === idx) el.classList.add('selected');
+  }
+  const card = document.getElementById(`p1_q_${qId}`);
+  card.classList.remove('status-correct', 'status-wrong');
+  document.getElementById(`p1_fb_${qId}`).textContent = '';
+
+  const nav = document.getElementById(`nav_p1_${qId}`);
+  nav.className = 'nav-btn answered';
+  updateProgress();
+}
+
+function selectP2(qId, label, val) {
+  if (!state.p2[qId]) state.p2[qId] = {};
+  state.p2[qId][label] = val;
+
+  const btnT = document.getElementById(`p2_${qId}_${label}_T`);
+  const btnF = document.getElementById(`p2_${qId}_${label}_F`);
+  const row = document.getElementById(`p2_${qId}_row_${label}`);
+
+  btnT.classList.toggle('active-true', val === true);
+  btnF.classList.toggle('active-false', val === false);
+  row.classList.remove('row-correct', 'row-wrong');
+
+  const card = document.getElementById(`p2_q_${qId}`);
+  card.classList.remove('status-correct', 'status-wrong', 'status-partial');
+  document.getElementById(`p2_fb_${qId}`).textContent = '';
+
+  const nav = document.getElementById(`nav_p2_${qId}`);
+  nav.className = 'nav-btn answered';
+  updateProgress();
+}
+
+function updateProgress() {
+  const p1Done = Object.keys(state.p1).length;
+  let p2Done = 0;
+  P2_DATA.forEach(q => {
+    if (state.p2[q.id] && Object.keys(state.p2[q.id]).length === 4) {
+      p2Done++;
+    }
+  });
+  const totalDone = p1Done + p2Done;
+  const totalQ = P1_DATA.length + P2_DATA.length;
+  const pct = Math.round((totalDone / totalQ) * 100);
+
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('statDone').textContent = `Đã làm: ${totalDone}/${totalQ}`;
+  document.getElementById('statLeft').textContent = `Chưa làm: ${totalQ - totalDone}`;
+}
+
+function toggleExp(expId) {
+  const el = document.getElementById(expId);
+  if (el) el.classList.toggle('show');
+}
+
+function checkSingleP1(qId, silent = false) {
+  const q = P1_DATA.find(item => item.id === qId);
+  const chosen = state.p1[qId];
+  const card = document.getElementById(`p1_q_${qId}`);
+  const fb = document.getElementById(`p1_fb_${qId}`);
+  const nav = document.getElementById(`nav_p1_${qId}`);
+  const letters = ['A', 'B', 'C', 'D'];
+
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById(`p1_${qId}_opt_${i}`);
+    el.classList.remove('correct-ans', 'wrong-ans');
+  }
+
+  if (chosen === undefined) {
+    if (!silent) {
+      fb.innerHTML = '<span style="color:#d97706;">⚠ Bạn chưa chọn đáp án cho câu này.</span>';
+    }
+    return false;
+  }
+
+  document.getElementById(`p1_${qId}_opt_${q.ans}`).classList.add('correct-ans');
+  if (chosen === q.ans) {
+    card.classList.remove('status-wrong');
+    card.classList.add('status-correct');
+    fb.innerHTML = '<span style="color:#15803d;">✔ Chính xác!</span>';
+    nav.className = 'nav-btn nav-correct';
+    return true;
+  } else {
+    document.getElementById(`p1_${qId}_opt_${chosen}`).classList.add('wrong-ans');
+    card.classList.remove('status-correct');
+    card.classList.add('status-wrong');
+    fb.innerHTML = `<span style="color:#dc2626;">✘ Chưa đúng. Đáp án đúng là ${letters[q.ans]}.</span>`;
+    nav.className = 'nav-btn nav-wrong';
+    document.getElementById(`p1_exp_${qId}`).classList.add('show');
+    return false;
+  }
+}
+
+function calcP2QuestionScore(correctCount) {
+  if (correctCount === 4) return 1.0;
+  if (correctCount === 3) return 0.5;
+  if (correctCount === 2) return 0.25;
+  if (correctCount === 1) return 0.1;
+  return 0;
+}
+
+function checkSingleP2(qId, silent = false) {
+  const q = P2_DATA.find(item => item.id === qId);
+  const userAns = state.p2[qId] || {};
+  const card = document.getElementById(`p2_q_${qId}`);
+  const fb = document.getElementById(`p2_fb_${qId}`);
+  const nav = document.getElementById(`nav_p2_${qId}`);
+
+  let correctCount = 0;
+  let answeredCount = 0;
+
+  q.items.forEach(it => {
+    const row = document.getElementById(`p2_${qId}_row_${it.label}`);
+    row.classList.remove('row-correct', 'row-wrong');
+    const val = userAns[it.label];
+    if (val !== undefined) {
+      answeredCount++;
+      if (val === it.ans) {
+        correctCount++;
+        row.classList.add('row-correct');
+      } else {
+        row.classList.add('row-wrong');
+      }
+    }
+  });
+
+  if (answeredCount === 0 && !silent) {
+    fb.innerHTML = '<span style="color:#d97706;">⚠ Bạn chưa chọn Đúng/Sai cho câu này.</span>';
+    return 0;
+  }
+
+  const pts = calcP2QuestionScore(correctCount);
+  card.classList.remove('status-correct', 'status-wrong', 'status-partial');
+
+  if (correctCount === 4) {
+    card.classList.add('status-correct');
+    nav.className = 'nav-btn nav-correct';
+    fb.innerHTML = `<span style="color:#15803d;">✔ Xuất sắc! Đúng 4/4 ý (+1.00 điểm).</span>`;
+  } else if (correctCount > 0) {
+    card.classList.add('status-partial');
+    nav.className = 'nav-btn nav-partial';
+    fb.innerHTML = `<span style="color:#b45309;">◐ Đúng ${correctCount}/4 ý (+${pts.toFixed(2)} điểm).</span>`;
+    document.getElementById(`p2_exp_${qId}`).classList.add('show');
+  } else {
+    card.classList.add('status-wrong');
+    nav.className = 'nav-btn nav-wrong';
+    fb.innerHTML = `<span style="color:#dc2626;">✘ Đúng 0/4 ý (0 điểm).</span>`;
+    document.getElementById(`p2_exp_${qId}`).classList.add('show');
+  }
+
+  return correctCount;
+}
+
+function submitAll() {
+  state.submitted = true;
+  let p1Correct = 0;
+  P1_DATA.forEach(q => {
+    if (checkSingleP1(q.id, true)) p1Correct++;
+    if (state.p1[q.id] === undefined) {
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById(`p1_${q.id}_opt_${q.ans}`).classList.add('correct-ans');
+      document.getElementById(`p1_fb_${q.id}`).innerHTML = `<span style="color:#64748b;">• Chưa trả lời (Đáp án: ${letters[q.ans]}).</span>`;
+      document.getElementById(`nav_p1_${q.id}`).className = 'nav-btn nav-wrong';
+    }
+  });
+
+  let p2Points = 0;
+  let p2ItemsCorrect = 0;
+  P2_DATA.forEach(q => {
+    const c = checkSingleP2(q.id, true);
+    p2ItemsCorrect += c;
+    p2Points += calcP2QuestionScore(c);
+    if (!state.p2[q.id] || Object.keys(state.p2[q.id]).length < 4) {
+      document.getElementById(`p2_exp_${q.id}`).classList.add('show');
+    }
+  });
+
+  // Scale to 10: P1 (46 questions) + P2 (9 questions) -> weighted equally or raw normalized
+  const rawMax = P1_DATA.length + P2_DATA.length; // 46 + 9 = 55
+  const rawGot = p1Correct + p2Points;
+  const score10 = (rawGot / rawMax) * 10;
+  const accPct = Math.round(((p1Correct + p2ItemsCorrect) / (P1_DATA.length + P2_DATA.length * 4)) * 100);
+
+  document.getElementById('sumTotalScore').textContent = `${score10.toFixed(2)} / 10`;
+  document.getElementById('sumP1Score').textContent = `${p1Correct} / ${P1_DATA.length} câu`;
+  document.getElementById('sumP2Score').textContent = `${p2Points.toFixed(2)} / 9.00 đ`;
+  document.getElementById('sumAccuracy').textContent = `${accPct}%`;
+
+  let msg = '';
+  if (score10 >= 8.5) msg = '🌟 Tuyệt vời! Em nắm rất vững kiến thức về cấu trúc chất và các quá trình chuyển thể.';
+  else if (score10 >= 6.5) msg = '👍 Khá tốt! Em hãy xem lại lời giải chi tiết ở các câu còn sai để đạt điểm tối đa nhé.';
+  else msg = '💪 Cố gắng lên! Em hãy đọc lại phần Tóm tắt lý thuyết và bấm "Làm lại câu sai" để củng cố kiến thức.';
+  document.getElementById('sumComment').textContent = msg;
+
+  const panel = document.getElementById('summaryPanel');
+  panel.classList.add('show');
+  document.getElementById('btnRetryWrong').style.display = 'inline-flex';
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function retryWrong() {
+  let firstWrongId = null;
+
+  P1_DATA.forEach(q => {
+    if (state.p1[q.id] !== q.ans) {
+      delete state.p1[q.id];
+      const card = document.getElementById(`p1_q_${q.id}`);
+      card.classList.remove('status-correct', 'status-wrong');
+      for (let i = 0; i < 4; i++) {
+        document.getElementById(`p1_${q.id}_opt_${i}`).classList.remove('selected', 'correct-ans', 'wrong-ans');
+      }
+      document.getElementById(`p1_fb_${q.id}`).textContent = '';
+      document.getElementById(`p1_exp_${q.id}`).classList.remove('show');
+      document.getElementById(`nav_p1_${q.id}`).className = 'nav-btn';
+      if (!firstWrongId) firstWrongId = `p1_q_${q.id}`;
+    }
+  });
+
+  P2_DATA.forEach(q => {
+    const userAns = state.p2[q.id] || {};
+    let allRight = true;
+    q.items.forEach(it => {
+      if (userAns[it.label] !== it.ans) allRight = false;
+    });
+    if (!allRight) {
+      delete state.p2[q.id];
+      const card = document.getElementById(`p2_q_${q.id}`);
+      card.classList.remove('status-correct', 'status-wrong', 'status-partial');
+      q.items.forEach(it => {
+        document.getElementById(`p2_${q.id}_row_${it.label}`).classList.remove('row-correct', 'row-wrong');
+        document.getElementById(`p2_${q.id}_${it.label}_T`).classList.remove('active-true');
+        document.getElementById(`p2_${q.id}_${it.label}_F`).classList.remove('active-false');
+      });
+      document.getElementById(`p2_fb_${q.id}`).textContent = '';
+      document.getElementById(`p2_exp_${q.id}`).classList.remove('show');
+      document.getElementById(`nav_p2_${q.id}`).className = 'nav-btn';
+      if (!firstWrongId) firstWrongId = `p2_q_${q.id}`;
+    }
+  });
+
+  document.getElementById('summaryPanel').classList.remove('show');
+  updateProgress();
+  if (firstWrongId) scrollToEl(firstWrongId);
+}
+
+function resetAll() {
+  state.p1 = {};
+  state.p2 = {};
+  state.submitted = false;
+  document.getElementById('summaryPanel').classList.remove('show');
+  document.getElementById('btnRetryWrong').style.display = 'none';
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleTheory() {
+  const body = document.getElementById('theoryBody');
+  const btn = document.getElementById('toggleTheoryBtn');
+  if (body.style.display === 'none') {
+    body.style.display = 'block';
+    btn.textContent = 'Thu gọn';
+  } else {
+    body.style.display = 'none';
+    btn.textContent = 'Mở rộng';
+  }
+}
+
+/* Zoom Modal */
+function zoomFigure(figId) {
+  const tpl = document.getElementById('tpl_' + figId);
+  if (!tpl) return;
+  const modalBody = document.getElementById('modalBody');
+  // Clone only the SVG element(s) so canvas IDs don't collide
+  const svgs = tpl.querySelectorAll('svg');
+  modalBody.innerHTML = '';
+  svgs.forEach(s => {
+    const clone = s.cloneNode(true);
+    clone.style.maxWidth = '100%';
+    clone.style.height = 'auto';
+    modalBody.appendChild(clone);
+  });
+  document.getElementById('zoomModal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target.id === 'zoomModal') forceCloseModal();
+}
+
+function forceCloseModal() {
+  document.getElementById('zoomModal').classList.remove('open');
+}
+
+/* Interactive Brownian Motion Simulation */
+let brownAnimId = null;
+let brownRunning = true;
+let brownState = null;
+
+function initBrownSimulation() {
+  const canvas = document.getElementById('brownCanvas');
+  if (!canvas) return;
+  resetBrownSim();
+  if (brownAnimId) cancelAnimationFrame(brownAnimId);
+  brownLoop();
+}
+
+function resetBrownSim() {
+  const canvas = document.getElementById('brownCanvas');
+  if (!canvas) return;
+  const W = canvas.width, H = canvas.height;
+  const tempVal = parseInt(document.getElementById('brownTemp')?.value || '2', 10);
+  const pollenR = parseInt(document.getElementById('brownSize')?.value || '11', 10);
+
+  const molecules = [];
+  const speedScale = 0.8 + tempVal * 0.55;
+  for (let i = 0; i < 65; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const spd = (0.7 + Math.random() * 0.8) * speedScale;
+    molecules.push({
+      x: Math.random() * (W - 12) + 6,
+      y: Math.random() * (H - 12) + 6,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd,
+      r: 3
+    });
+  }
+
+  brownState = {
+    W, H,
+    pollen: { x: W / 2, y: H / 2, vx: 0, vy: 0, r: pollenR },
+    trail: [{ x: W / 2, y: H / 2 }],
+    molecules
+  };
+  updateTempLabel(tempVal);
+}
+
+function updateTempLabel(val) {
+  const labels = { 1: 'Lạnh', 2: 'Ấm', 3: 'Nóng vừa', 4: 'Nóng', 5: 'Rất nóng' };
+  const el = document.getElementById('brownTempLabel');
+  if (el) el.textContent = labels[val] || 'Ấm';
+}
+
+function updateBrownParams() {
+  if (!brownState) return;
+  const tempVal = parseInt(document.getElementById('brownTemp').value, 10);
+  const pollenR = parseInt(document.getElementById('brownSize').value, 10);
+  updateTempLabel(tempVal);
+
+  const targetSpeed = 0.8 + tempVal * 0.55;
+  brownState.molecules.forEach(m => {
+    const cur = Math.hypot(m.vx, m.vy) || 1;
+    const factor = ((0.7 + Math.random() * 0.8) * targetSpeed) / cur;
+    m.vx *= factor;
+    m.vy *= factor;
+  });
+  brownState.pollen.r = pollenR;
+}
+
+function toggleBrownSim() {
+  brownRunning = !brownRunning;
+  const btn = document.getElementById('brownToggleBtn');
+  if (btn) btn.textContent = brownRunning ? '⏸ Tạm dừng' : '▶ Tiếp tục';
+}
+
+function brownLoop() {
+  const canvas = document.getElementById('brownCanvas');
+  if (canvas && brownState && brownRunning) {
+    const ctx = canvas.getContext('2d');
+    const { W, H, pollen, trail, molecules } = brownState;
+
+    // Step physics
+    const massRatio = (pollen.r / 3.2) * (pollen.r / 3.2);
+    molecules.forEach(m => {
+      m.x += m.vx;
+      m.y += m.vy;
+      if (m.x < m.r) { m.x = m.r; m.vx *= -1; }
+      if (m.x > W - m.r) { m.x = W - m.r; m.vx *= -1; }
+      if (m.y < m.r) { m.y = m.r; m.vy *= -1; }
+      if (m.y > H - m.r) { m.y = H - m.r; m.vy *= -1; }
+
+      const dx = pollen.x - m.x;
+      const dy = pollen.y - m.y;
+      const dist = Math.hypot(dx, dy);
+      const minDist = pollen.r + m.r;
+      if (dist < minDist && dist > 0.001) {
+        const nx = dx / dist;
+        const ny = dy / dist;
+        const overlap = minDist - dist;
+        m.x -= nx * overlap;
+        m.y -= ny * overlap;
+
+        const rvx = m.vx - pollen.vx;
+        const rvy = m.vy - pollen.vy;
+        const velAlongNormal = rvx * nx + rvy * ny;
+        if (velAlongNormal > 0) {
+          const j = (1.9 * velAlongNormal) / (1 + 1 / massRatio);
+          m.vx -= j * nx;
+          m.vy -= j * ny;
+          pollen.vx += (j / massRatio) * nx;
+          pollen.vy += (j / massRatio) * ny;
+        }
+      }
+    });
+
+    // Water viscous damping on pollen
+    pollen.vx *= 0.92;
+    pollen.vy *= 0.92;
+    pollen.x += pollen.vx;
+    pollen.y += pollen.vy;
+
+    if (pollen.x < pollen.r + 4) { pollen.x = pollen.r + 4; pollen.vx *= -0.7; }
+    if (pollen.x > W - pollen.r - 4) { pollen.x = W - pollen.r - 4; pollen.vx *= -0.7; }
+    if (pollen.y < pollen.r + 4) { pollen.y = pollen.r + 4; pollen.vy *= -0.7; }
+    if (pollen.y > H - pollen.r - 4) { pollen.y = H - pollen.r - 4; pollen.vy *= -0.7; }
+
+    const last = trail[trail.length - 1];
+    if (Math.hypot(pollen.x - last.x, pollen.y - last.y) > 2.2) {
+      trail.push({ x: pollen.x, y: pollen.y });
+      if (trail.length > 260) trail.shift();
+    }
+
+    // Draw
+    ctx.clearRect(0, 0, W, H);
+
+    // Trail
+    if (trail.length > 1) {
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(220, 38, 38, 0.72)';
+      ctx.lineWidth = 1.6;
+      ctx.moveTo(trail[0].x, trail[0].y);
+      for (let i = 1; i < trail.length; i++) ctx.lineTo(trail[i].x, trail[i].y);
+      ctx.stroke();
+    }
+
+    // Water molecules
+    ctx.fillStyle = '#3b82f6';
+    molecules.forEach(m => {
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Pollen grain
+    ctx.beginPath();
+    ctx.fillStyle = '#f59e0b';
+    ctx.strokeStyle = '#92400e';
+    ctx.lineWidth = 2;
+    ctx.arc(pollen.x, pollen.y, pollen.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+  brownAnimId = requestAnimationFrame(brownLoop);
+}
+
+document.addEventListener('DOMContentLoaded', renderAll);
+</script>
+</body>
+</html>
